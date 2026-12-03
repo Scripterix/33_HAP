@@ -2,7 +2,7 @@
 publishedAt: "2026-12-03"
 ---
 
-### Sen Iskry: Basen bez wody
+# Sen Iskry: Basen bez wody
 
 Pękła ostatnia płytka i z dna pustego basenu wypłynęła srebrna ręka.
 
