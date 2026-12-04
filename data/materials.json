@@ -159,6 +159,11 @@
       "materialId": "631e327e-541d-5367-987e-b6f4d3b67dc9",
       "materialType": "dream",
       "slug": "basen-bez-wody"
+    },
+    {
+      "materialId": "5b7000ed-21f0-582a-95c1-bbf634771034",
+      "materialType": "dream",
+      "slug": "magazyn-zapasowych-grawitacji"
     }
   ]
 }
