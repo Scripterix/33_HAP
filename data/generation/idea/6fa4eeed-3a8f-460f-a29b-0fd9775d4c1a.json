@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "materialId": "6fa4eeed-3a8f-460f-a29b-0fd9775d4c1a",
+  "materialType": "idea",
+  "slug": "program-dzialal-za-dobrze-automatyzacja",
+  "runs": [
+    {
+      "runId": "be139aa5-6d77-4578-90b9-ff45dbeadea9",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-5-mini-2025-08-07",
+      "usage": {
+        "inputTokens": 2479,
+        "cachedInputTokens": 0,
+        "outputTokens": 3614
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.25,
+        "cachedInputUsdPerMillion": 0.025,
+        "outputUsdPerMillion": 2,
+        "pricingVersion": "2026-11-09",
+        "effectiveAt": "2026-11-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+      },
+      "cost": {
+        "usd": 0.00784775,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-11-30T21:19:45.186Z",
+      "processVersion": "writer-v1"
+    }
+  ]
+}

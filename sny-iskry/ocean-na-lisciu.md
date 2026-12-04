@@ -3,7 +3,7 @@ publishedAt: "2026-11-02"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Ocean na liściu
+# Ocean na liściu
 
 Kropla wody spadła z konewki i zatrzymała się na końcu liścia.
 

@@ -19,6 +19,6 @@
     "node": ">=22.10"
   },
   "dependencies": {
-    "astro": "^7.4.2"
+    "astro": "^7.4.13"
   }
 }

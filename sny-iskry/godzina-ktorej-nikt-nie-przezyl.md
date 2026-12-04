@@ -3,7 +3,7 @@ publishedAt: "2026-10-24"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Godzina, której nikt nie przeżył
+# Godzina, której nikt nie przeżył
 
 W fikcyjnym śnie miasto codziennie o 14:17 traciło jedną godzinę.
 

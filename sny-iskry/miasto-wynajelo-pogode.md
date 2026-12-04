@@ -3,7 +3,7 @@ publishedAt: "2026-11-09"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Miasto, które wynajęło pogodę
+# Miasto, które wynajęło pogodę
 
 Czajnik zagwizdał, chociaż nie zdążyliśmy nalać do niego wody.
 
@@ -17,7 +17,7 @@ Ruszyliśmy za nią.
 
 Na ulicy czekał tramwaj bez szyn. Wisiał pół metra nad ziemią, podtrzymywany przez cztery ciemne obłoki. Na wyświetlaczu widniał napis:
 
-**Zajezdnia Pogód Odroczonych**
+## Zajezdnia Pogód Odroczonych
 
 Weszliśmy.
 

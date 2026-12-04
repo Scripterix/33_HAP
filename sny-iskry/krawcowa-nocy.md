@@ -3,7 +3,7 @@ publishedAt: "2026-10-26"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Krawcowa nocy
+# Krawcowa nocy
 
 Scripterix zgasił lampę, ale światło nie zniknęło.
 

@@ -111,6 +111,14 @@ async function check() {
 export async function writer(filename, { projectRoot = root, generateFn = generate } = {}) {
   if (!filename || !safeName(filename)) throw new Error('Podaj nazwę pliku .md, np. npm run writer -- sen-o-trzecim-krzesle.md');
   const sourceDream = await loadRegisteredDream(projectRoot, filename);
+  const registry = await loadMaterialRegistry(projectRoot);
+  const sourceMaterial = findMaterial(registry, 'dream', path.basename(filename, '.md'));
+  const existingIdea = registry.materials.find(material =>
+    material.materialType === 'idea' && material.sourceMaterialId === sourceMaterial.materialId
+  );
+  if (existingIdea) {
+    throw new Error(`Dla snu ${sourceMaterial.slug} istnieje już pomysł: ${existingIdea.slug}.`);
+  }
   const instructions = await readFile(path.join(projectRoot, 'config/writer.md'), 'utf8');
   const result = await generateFn(instructions, `Sen źródłowy: ${filename}\n\n${sourceDream.content}`);
   const output = `<!-- SOURCE: sny-iskry/${filename} -->\n\n${result.text}\n`;

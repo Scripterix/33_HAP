@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "materialId": "fd6f88f1-2ce1-4cc0-9ed9-274dde457fce",
+  "materialType": "idea",
+  "slug": "miasto-bez-oryginalow-automatyzacja",
+  "runs": [
+    {
+      "runId": "6d368797-2bfe-4b32-9066-521a2d9cf13c",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-5-mini-2025-08-07",
+      "usage": {
+        "inputTokens": 2802,
+        "cachedInputTokens": 0,
+        "outputTokens": 3265
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.25,
+        "cachedInputUsdPerMillion": 0.025,
+        "outputUsdPerMillion": 2,
+        "pricingVersion": "2026-11-09",
+        "effectiveAt": "2026-11-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+      },
+      "cost": {
+        "usd": 0.0072305,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-11-30T21:17:33.187Z",
+      "processVersion": "writer-v1"
+    }
+  ]
+}

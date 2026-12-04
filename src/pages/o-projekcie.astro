@@ -1,79 +1,214 @@
 ---
-import { getCollection } from 'astro:content';
-import SiteLayout from '../components/SiteLayout.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import { loadMaterialRegistry } from '../lib/material-registry.mjs';
-import { loadAllGenerationSidecars } from '../lib/generation-metadata.mjs';
-import { validateEvaluations } from '../lib/evaluation-validation.mjs';
-import { calculateProjectStats } from '../lib/project-stats.mjs';
-import { formatCost } from '../lib/generation-cost.mjs';
+import { getCollection } from "astro:content";
+import SiteLayout from "../components/SiteLayout.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { loadMaterialRegistry } from "../lib/material-registry.mjs";
+import { loadAllGenerationSidecars } from "../lib/generation-metadata.mjs";
+import { validateEvaluations } from "../lib/evaluation-validation.mjs";
+import { calculateProjectStats } from "../lib/project-stats.mjs";
+import { formatCost } from "../lib/generation-cost.mjs";
 
 const registry = await loadMaterialRegistry();
 const sidecars = await loadAllGenerationSidecars();
-const evaluations = (await getCollection('ewaluacje')).filter(item => item.data?.evaluationId);
+const evaluations = (await getCollection("ewaluacje")).filter(
+  (item) => item.data?.evaluationId,
+);
 const evaluationValidation = validateEvaluations(evaluations, registry);
-if (!evaluationValidation.valid) throw new Error(evaluationValidation.errors.join(' '));
+if (!evaluationValidation.valid)
+  throw new Error(evaluationValidation.errors.join(" "));
 const stats = calculateProjectStats({ registry, sidecars, evaluations });
 ---
 
-<SiteLayout title="Projekt HAP — Sny Iskry i Pomysły" description="Jak powstają Sny Iskry, interpretacje Writera i dalsze eksperymenty." current="project">
+<SiteLayout
+  title="Projekt HAP — Sny Iskry i Pomysły"
+  description="Jak powstają Sny Iskry, interpretacje Writera i dalsze eksperymenty."
+  current="project"
+>
   <p class="eyebrow">Human-AI Publishing</p>
   <h1>Projekt HAP</h1>
-  <p class="page-intro">Projekt łączy niezależną opowieść literacką z późniejszą analizą jej idei. Najpierw powstaje Sen Iskry, którego treść nie jest podporządkowana produktom ani automatyzacjom. Później Writer publikuje interpretację i możliwe kierunki. Dopiero osobna decyzja człowieka może skierować wybrany pomysł do ewaluacji.</p>
+  <p class="page-intro">
+    Projekt łączy niezależną opowieść literacką z późniejszą analizą jej idei.
+    Najpierw powstaje Sen Iskry, którego treść nie jest podporządkowana
+    produktom ani automatyzacjom. Później Writer publikuje interpretację i
+    możliwe kierunki. Dopiero osobna decyzja człowieka może skierować wybrany
+    pomysł do ewaluacji.
+  </p>
 
   <ol class="process-flow" aria-label="Główne fazy projektu HAP">
-    <li>Sen</li><li>Interpretacja i pomysł</li><li>Ewaluacja i decyzja</li><li>Eksperyment lub prototyp</li>
+    <li>Sen</li>
+    <li>Interpretacja i pomysł</li>
+    <li>Ewaluacja i decyzja</li>
+    <li>Eksperyment lub prototyp</li>
   </ol>
 
   <section class="project-section">
     <h2>Jak powstają Sny Iskry</h2>
-    <p>Sny Iskry są samodzielnymi opowieściami literackimi. Rozwijają własne światy, postacie, konflikty i pytania. Nie powstają jako opisy funkcji ani zamówienia na produkty.</p>
+    <p>
+      Sny Iskry są samodzielnymi opowieściami literackimi. Rozwijają własne
+      światy, postacie, konflikty i pytania. Nie powstają jako opisy funkcji ani
+      zamówienia na produkty.
+    </p>
     <ul>
-      <li>Sen rozpoczyna się od konkretnego wydarzenia, dźwięku, ruchu, problemu albo codziennej czynności.</li>
-      <li>Creative Intelligence wybiera temat i formę, chyba że Scripterix poda wskazówkę dla konkretnej opowieści.</li>
-      <li>Stałe zasady redakcyjne pilnują spójności, jakości i różnorodności konstrukcji.</li>
-      <li>Sen kończy się pytaniem. Dopiero później może rozpocząć się interpretacja.</li>
+      <li>
+        Sen rozpoczyna się od konkretnego wydarzenia, dźwięku, ruchu, problemu
+        albo codziennej czynności.
+      </li>
+      <li>
+        Creative Intelligence wybiera temat i formę, chyba że Scripterix poda
+        wskazówkę dla konkretnej opowieści.
+      </li>
+      <li>
+        Stałe zasady redakcyjne pilnują spójności, jakości i różnorodności
+        konstrukcji.
+      </li>
+      <li>
+        Sen kończy się pytaniem. Dopiero później może rozpocząć się
+        interpretacja.
+      </li>
     </ul>
-    <p class="project-note">Najpierw powstaje historia. Dopiero później sprawdzamy, czy ukryła się w niej idea warta rozwinięcia.</p>
+    <p class="project-note">
+      Najpierw powstaje historia. Dopiero później sprawdzamy, czy ukryła się w
+      niej idea warta rozwinięcia.
+    </p>
   </section>
 
   <section class="project-section">
     <h2>Jak powstają Pomysły ze snów</h2>
-    <p>Pomysły nie są planowane przed napisaniem snu. Writer analizuje ukończoną opowieść i szuka w niej problemów, mechanizmów, zależności oraz możliwości.</p>
+    <p>
+      Pomysły nie są planowane przed napisaniem snu. Writer analizuje ukończoną
+      opowieść i szuka w niej problemów, mechanizmów, zależności oraz
+      możliwości.
+    </p>
     <ul>
       <li>Writer otrzymuje gotowy, niezmieniany Sen Iskry.</li>
       <li>Oddziela metaforę literacką od możliwego zastosowania.</li>
-      <li>Formułuje kierunki, ale nie przedstawia ich jako gotowych produktów.</li>
-      <li>Interpretacja trafia do publicznego archiwum, a człowiek osobno decyduje o ewentualnej ewaluacji pomysłu.</li>
+      <li>
+        Formułuje kierunki, ale nie przedstawia ich jako gotowych produktów.
+      </li>
+      <li>
+        Interpretacja trafia do publicznego archiwum, a człowiek osobno decyduje
+        o ewentualnej ewaluacji pomysłu.
+      </li>
     </ul>
-    <p class="project-note">Writer nie dopisuje produktu do snu. Odkrywa możliwość dopiero w opowieści, która już powstała.</p>
+    <p class="project-note">
+      Writer nie dopisuje produktu do snu. Odkrywa możliwość dopiero w
+      opowieści, która już powstała.
+    </p>
   </section>
 
   <section class="project-section">
     <h2>Co dzieje się dalej</h2>
-    <p>Wybrane pomysły mogą przejść osobny proces ewaluacji. Sprawdzamy wtedy problem, odbiorcę, ryzyka i najmniejszy eksperyment pozwalający zweryfikować hipotezę.</p>
-    <p class="detailed-flow">Sen → Writer → Pomysł → Ewaluacja → Eksperyment → Prototyp</p>
+    <p>
+      Wybrane pomysły mogą przejść osobny proces ewaluacji. Sprawdzamy wtedy
+      problem, odbiorcę, ryzyka i najmniejszy eksperyment pozwalający
+      zweryfikować hipotezę.
+    </p>
+    <p class="detailed-flow">
+      Sen → Writer → Pomysł → Ewaluacja → Eksperyment → Prototyp
+    </p>
     <dl class="status-list">
-      <div><dt>Nowy</dt><dd>pomysł nie został jeszcze oceniony.</dd></div>
-      <div><dt>Inkubacja</dt><dd>warto do niego wrócić, ale brakuje danych.</dd></div>
-      <div><dt>Do ewaluacji</dt><dd>wybrany do dokładniejszej analizy.</dd></div>
-      <div><dt>Do eksperymentu</dt><dd>istnieje hipoteza możliwa do sprawdzenia.</dd></div>
-      <div><dt>Prototyp</dt><dd>rozpoczęto budowę.</dd></div>
-      <div><dt>Odrzucony</dt><dd>zachowuje uzasadnienie i zdobytą wiedzę, ale nie będzie rozwijany.</dd></div>
+      <div>
+        <dt>Nowy</dt>
+        <dd>pomysł nie został jeszcze oceniony.</dd>
+      </div>
+      <div>
+        <dt>Inkubacja</dt>
+        <dd>warto do niego wrócić, ale brakuje danych.</dd>
+      </div>
+      <div>
+        <dt>Do ewaluacji</dt>
+        <dd>wybrany do dokładniejszej analizy.</dd>
+      </div>
+      <div>
+        <dt>Do eksperymentu</dt>
+        <dd>istnieje hipoteza możliwa do sprawdzenia.</dd>
+      </div>
+      <div>
+        <dt>Prototyp</dt>
+        <dd>rozpoczęto budowę.</dd>
+      </div>
+      <div>
+        <dt>Odrzucony</dt>
+        <dd>
+          zachowuje uzasadnienie i zdobytą wiedzę, ale nie będzie rozwijany.
+        </dd>
+      </div>
     </dl>
   </section>
 
   <section class="project-section project-stats">
     <h2>Projekt w liczbach</h2>
     <dl>
-      <div><dt>Sny w archiwum</dt><dd>{stats.dreams}</dd></div>
-      <div><dt>Wydobyte pomysły</dt><dd>{stats.ideas}</dd></div>
-      <div><dt>Ewaluacje</dt><dd>{stats.evaluations}</dd></div>
-      <div><dt>Rozpoczęte eksperymenty</dt><dd>{stats.experiments}</dd></div>
-      <div><dt>Prototypy</dt><dd>{stats.prototypes}</dd></div>
-      <div><dt>Zarejestrowany koszt</dt><dd>{stats.registeredCostUsd === null ? 'Brak danych' : formatCost(stats.registeredCostUsd, 'USD')}</dd></div>
-      <div><dt>Materiały bez danych kosztowych</dt><dd>{stats.missingCostMaterials}</dd></div>
+      <div>
+        <dt>Sny w archiwum</dt>
+        <dd>{stats.dreams}</dd>
+      </div>
+      <div>
+        <dt>Wydobyte pomysły</dt>
+        <dd>{stats.ideas}</dd>
+      </div>
+      <div>
+        <dt>Ewaluacje</dt>
+        <dd>{stats.evaluations}</dd>
+      </div>
+      <div>
+        <dt>Rozpoczęte eksperymenty</dt>
+        <dd>{stats.experiments}</dd>
+      </div>
+      <div>
+        <dt>Prototypy</dt>
+        <dd>{stats.prototypes}</dd>
+      </div>
+      <div>
+        <dt>Zarejestrowany koszt</dt>
+        <dd>
+          {stats.registeredCostUsd === null
+            ? "Brak danych"
+            : formatCost(stats.registeredCostUsd, "USD")}
+        </dd>
+      </div>
+      <div>
+        <dt>Materiały bez danych kosztowych</dt>
+        <dd>{stats.missingCostMaterials}</dd>
+      </div>
     </dl>
   </section>
-  <SiteFooter>HAP · Opowieść, interpretacja i decyzja człowieka</SiteFooter>
+
+  <section class="project-section">
+    <h2>Dokąd zmierza HAP?</h2>
+    <p>
+      Human Autonomous Publish (HAP) to eksperyment łączący autonomiczną
+      twórczość literacką AI z poszukiwaniem nowych pomysłów i praktycznych
+      zastosowań technologii. Każdego dnia Srebrna Iskra tworzy nowy sen —
+      opowieść, która może zabrać czytelnika do nieznanego świata, postawić
+      bohaterów przed trudnym wyborem albo zainspirować do spojrzenia na
+      rzeczywistość z innej perspektywy.
+    </p>
+
+    <h3>Sny, które tworzą własny świat</h3>
+    <p>
+      Chcemy rozwijać pamięć literacką Iskry: historię bohaterów, ich relacji,
+      miejsc i wydarzeń. Dzięki temu kolejne opowieści mogłyby tworzyć coraz
+      bogatsze uniwersum, zachowując swobodę i nieprzewidywalność.
+    </p>
+
+    <h3>Od snu do pomysłu</h3>
+    <p>
+      Niektóre historie zawierają idee, które można przenieść do rzeczywistości.
+      Osobny proces analizuje sny i wydobywa z nich potencjalne automatyzacje,
+      rozwiązania technologiczne oraz koncepcje społeczne.
+    </p>
+
+    <h3>Ewaluacja i rozwój</h3>
+    <p>
+      Kolejnym kierunkiem jest systematyczna ocena zarówno jakości literackiej
+      snów, jak i najbardziej obiecujących pomysłów. Chcemy badać ich
+      oryginalność, użyteczność, wykonalność i potencjalną wartość. Najważniejsza
+      zasada: nie tworzymy snów po to, żeby wymuszać pomysły na automatyzacje.
+      Pozwalamy pomysłom wyłaniać się z opowieści. HAP pozostaje otwartym
+      eksperymentem nad twórczością, pamięcią i doskonaleniem procesów AI.
+    </p>
+  </section>
+
+  <SiteFooter />
 </SiteLayout>

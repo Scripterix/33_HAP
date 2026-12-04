@@ -3,7 +3,7 @@ publishedAt: "2026-11-03"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Republika, w której głosowały cienie
+# Republika, w której głosowały cienie
 
 Toster wystrzelił kromkę chleba tak wysoko, że uderzyła w lampę i spadła na stół.
 
