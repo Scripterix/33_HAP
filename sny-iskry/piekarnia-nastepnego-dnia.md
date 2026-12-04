@@ -3,7 +3,7 @@ publishedAt: "2026-11-11"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Piekarnia następnego dnia
+# Piekarnia następnego dnia
 
 Bochenek uderzył w drzwiczki pieca tak mocno, że z sufitu posypała się mąka.
 

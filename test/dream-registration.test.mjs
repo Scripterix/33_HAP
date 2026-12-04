@@ -13,7 +13,9 @@ async function createProject(t) {
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(path.join(root, 'sny-iskry'), { recursive: true });
   await mkdir(path.join(root, 'data'), { recursive: true });
+  await mkdir(path.join(root, 'config'), { recursive: true });
   await writeFile(path.join(root, 'data', 'materials.json'), JSON.stringify({ schemaVersion: 1, materials: [] }));
+  await writeFile(path.join(root, 'config', 'writer.md'), 'Instrukcje testowe');
   return root;
 }
 
@@ -62,6 +64,58 @@ test('Writer odrzuca niezarejestrowany sen przed wywołaniem API', async t => {
     /npm run dream:register -- niezarejestrowany\.md/
   );
   assert.equal(apiCalled, false);
+});
+
+test('Writer blokuje duplikat przed API i nie zmienia danych', async t => {
+  const root = await createProject(t);
+  const dreamId = '11111111-1111-4111-8111-111111111111';
+  const ideaId = '22222222-2222-4222-8222-222222222222';
+  await writeFile(path.join(root, 'sny-iskry', 'sen-z-pomyslem.md'), validDream);
+  const registry = { schemaVersion: 1, materials: [
+    { materialId: dreamId, materialType: 'dream', slug: 'sen-z-pomyslem' },
+    { materialId: ideaId, materialType: 'idea', slug: 'istniejacy-pomysl', sourceMaterialId: dreamId }
+  ] };
+  const registryPath = path.join(root, 'data', 'materials.json');
+  await writeFile(registryPath, JSON.stringify(registry));
+  const beforeRegistry = await readFile(registryPath, 'utf8');
+  let apiCalled = false;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    await assert.rejects(
+      writer('sen-z-pomyslem.md', { projectRoot: root, generateFn: async () => { apiCalled = true; } }),
+      /istniej.*pomysl/
+    );
+  }
+
+  assert.equal(apiCalled, false);
+  assert.equal(await readFile(registryPath, 'utf8'), beforeRegistry);
+  assert.deepEqual(await readdir(path.join(root, 'automatyzacje-md')).catch(error => error.code), 'ENOENT');
+  assert.deepEqual(await readdir(path.join(root, 'data')), ['materials.json']);
+});
+
+test('Writer generuje i rejestruje pomysł, gdy sen nie ma jeszcze pomysłu', async t => {
+  const root = await createProject(t);
+  const dreamId = '11111111-1111-4111-8111-111111111111';
+  await writeFile(path.join(root, 'sny-iskry', 'sen-bez-pomyslu.md'), validDream);
+  await writeFile(path.join(root, 'data', 'materials.json'), JSON.stringify({ schemaVersion: 1, materials: [
+    { materialId: dreamId, materialType: 'dream', slug: 'sen-bez-pomyslu' }
+  ] }));
+  let apiCalls = 0;
+
+  await writer('sen-bez-pomyslu.md', {
+    projectRoot: root,
+    generateFn: async () => {
+      apiCalls++;
+      return { text: 'Wygenerowany pomysł.', model: 'test-model', usage: { inputTokens: 1, outputTokens: 1 } };
+    }
+  });
+
+  assert.equal(apiCalls, 1);
+  assert.deepEqual((await readdir(path.join(root, 'automatyzacje-md'))).filter(file => file.endsWith('.md')), ['sen-bez-pomyslu-automatyzacja.md']);
+  const savedRegistry = JSON.parse(await readFile(path.join(root, 'data', 'materials.json'), 'utf8'));
+  const idea = savedRegistry.materials.find(material => material.materialType === 'idea');
+  assert.equal(idea.sourceMaterialId, dreamId);
+  assert.equal(idea.slug, 'sen-bez-pomyslu-automatyzacja');
 });
 
 test('odrzuca zbyt krótki plik Markdown', async t => {

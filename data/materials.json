@@ -154,6 +154,39 @@
       "materialType": "idea",
       "slug": "piekarnia-nastepnego-dnia-automatyzacja",
       "sourceMaterialId": "12a9cc7e-10b0-4070-926f-2712a32da62c"
+    },
+    {
+      "materialId": "32e80250-68c0-4d68-b8e5-364acba84801",
+      "materialType": "dream",
+      "slug": "miasto-bez-oryginalow"
+    },
+    {
+      "materialId": "998289e9-9fe6-4566-81e1-1f6b11e45e32",
+      "materialType": "dream",
+      "slug": "program-dzialal-za-dobrze"
+    },
+    {
+      "materialId": "b3991d23-f1a2-4123-9dc1-4db714151909",
+      "materialType": "dream",
+      "slug": "ulice-odchodzace-noca"
+    },
+    {
+      "materialId": "fd6f88f1-2ce1-4cc0-9ed9-274dde457fce",
+      "materialType": "idea",
+      "slug": "miasto-bez-oryginalow-automatyzacja",
+      "sourceMaterialId": "32e80250-68c0-4d68-b8e5-364acba84801"
+    },
+    {
+      "materialId": "6fa4eeed-3a8f-460f-a29b-0fd9775d4c1a",
+      "materialType": "idea",
+      "slug": "program-dzialal-za-dobrze-automatyzacja",
+      "sourceMaterialId": "998289e9-9fe6-4566-81e1-1f6b11e45e32"
+    },
+    {
+      "materialId": "176072e4-f7b5-4ff0-8db8-5b3bad1a9452",
+      "materialType": "idea",
+      "slug": "ulice-odchodzace-noca-automatyzacja",
+      "sourceMaterialId": "b3991d23-f1a2-4123-9dc1-4db714151909"
     }
   ]
 }

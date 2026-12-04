@@ -17,5 +17,5 @@ const linked = (sen) => pomysly.find(p => p.id === `${sen.id}-automatyzacja`);
   <p class="page-intro">Opowieści pozostają przede wszystkim opowieściami. Każda otwiera własny świat i kończy się pytaniem. Niektóre stają się początkiem nowych idei.</p>
   <ArchiveToolbar title="Archiwum snów" targetId="dream-archive" />
   <ul class="dreams" id="dream-archive">{sny.map(sen => <li data-published-at={String(sen.data.publishedAt)}><ContentCard eyebrow="Opowieść · Sen Iskry" title={dreamTitle(sen)} href={`/sny/${sen.id}/`} description={cardExcerpt(sen.body)} headingLevel="h3" publishedAt={String(sen.data.publishedAt)}>{linked(sen) && <span slot="meta" class="hint">Ma interpretację Writera</span>}<a slot="actions" class="text-action" href={`/sny/${sen.id}/`}>Czytaj sen →</a>{linked(sen) && <a slot="actions" class="subtle-link" href={`/pomysly/${linked(sen).id}/`}>Poznaj pomysł</a>}</ContentCard></li>)}</ul>
-  <SiteFooter>HAP · Eksperyment literacki i analityczny</SiteFooter>
+  <SiteFooter></SiteFooter>
 </SiteLayout>

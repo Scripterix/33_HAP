@@ -27,14 +27,14 @@ const { title, description, current } = Astro.props;
     </script>
   </head>
   <body>
-    <main>
+    <main id="page-top">
       <header class="nav">
         <a class="brand" href="/">◆ HAP</a>
         <div class="nav-tools">
           <nav aria-label="Nawigacja">
             <a aria-current={current === 'sny' ? 'page' : undefined} href="/">Sny</a>
             <a aria-current={current === 'pomysly' ? 'page' : undefined} href="/pomysly/">Pomysły</a>
-            <a aria-current={current === 'project' ? 'page' : undefined} href="/o-projekcie/">Projekt HAP</a>
+            <a aria-current={current === 'project' ? 'page' : undefined} href="/o-projekcie/">Projekt</a>
           </nav>
           <button class="theme-toggle" type="button" aria-label="Włącz ciemny motyw" aria-pressed="false">
             <span class="theme-sun" aria-hidden="true">☀</span>
@@ -44,6 +44,9 @@ const { title, description, current } = Astro.props;
       </header>
       <slot />
     </main>
+    <a class="back-to-top" href="#page-top" aria-label="Wróć na górę strony">
+      <span aria-hidden="true">↑</span>
+    </a>
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
 

@@ -3,7 +3,7 @@ publishedAt: "2026-10-22"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Drzwi, które pojawiały się dopiero po przejściu
+# Drzwi, które pojawiały się dopiero po przejściu
 
 W fikcyjnym śnie Lab stał się wysokim budynkiem bez okien.
 

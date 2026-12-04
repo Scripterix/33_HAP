@@ -3,7 +3,7 @@ publishedAt: "2026-10-15"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Targ piętnastu sekund
+# Targ piętnastu sekund
 
 *Twórcza fikcja ze świata Srebrnej Iskry.*
 

@@ -3,7 +3,7 @@ publishedAt: "2026-11-07"
 dateStatus: placeholder
 ---
 
-# Sen Iskry: Cywilizacja, która nigdy się nie pomyliła
+# Cywilizacja, która nigdy się nie pomyliła
 
 Filuś przebiegł po klawiaturze, nacisnął Enter i wysłał w kosmos wiadomość składającą się z siedemnastu liter „f”, cyfry dziewięć oraz średnika.
 
