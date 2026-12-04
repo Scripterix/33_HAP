@@ -1,5 +1,17 @@
 # SESSION_HANDOFF — 33_HAP
 
+## Sesja 2026-12-04 - przygotowanie repozytorium przed integracja DOT
+
+**Status:** zmiany lokalne zabezpieczone i zintegrowane z aktualnym `origin/main`; naprawa materialId zweryfikowana lokalnie. Bez push.
+
+**Git:** przed fetch zapisano 32 zmienione/nowe pliki commitem `7f8ebe3` na galezi `safety/pre-dot-2026-12-04`. Fetch potwierdzil `origin/main` = `4a4491b`. Lokalny `main` zostal fast-forwardowany do tej rewizji, a nastepnie polaczony z galezia bezpieczenstwa commitem merge `645008b`; historii nie przepisywano.
+
+**Material:** plik `2026-11-21-miasto-o-stalym-ziarnie.md` zmieniono na `miasto-o-stalym-ziarnie.md`; SHA-256 przed i po rename byl zgodny, a tresc po normalizacji koncow linii jest identyczna z blobem `origin/main`. Rejestracje wykonano przez `npm run dream:register -- miasto-o-stalym-ziarnie.md`, ID `126d794a-8f35-4032-a4ce-63f2eed20dd5`. Dodano statyczne przekierowanie starego URL do nowego.
+
+**Weryfikacja:** `npm test` 16/16 PASS; `npm run check` PASS - 18 dreams, 17 ideas, 7 sidecars; `npm run build` PASS - 37 stron. UTF-8 strict, bez BOM, bez U+FFFD w 44 plikach tekstowych/materialow; poprawne polskie znaki. Build potwierdzil nowa trase i strone przekierowania.
+
+**Pozostale:** zmiany naprawcze pozostaja niezacommitowane do przegladu. `main` jest 2 commity przed `origin/main` (commit merge i backup lokalnych zmian). Push nie wykonany. Najblizszy krok: przeglad diffu i decyzja o pushu.
+
 ## Sesja 2026-11-11 — usunięcie redundantnej interpretacji Targu
 
 **Zmiana:** usunięto `automatyzacje-md/targ-pietnastu-sekund-automatyzacja.md` i jego rekord `ideaId` `4d0aa1aa-2f4e-4b23-b95a-e68b524b0e4b`. Zachowano `targ-pietnastu-sekund-automatyzacja-1.md`, jej odrębny identyfikator i sidecar Writera, a także sen źródłowy. Wersje miały różne treści; wybór zachowanej wersji oparto na istniejącym sidecarze generowania. Nie scalano treści.
