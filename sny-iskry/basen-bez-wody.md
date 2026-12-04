@@ -1,5 +1,6 @@
 ---
 publishedAt: "2026-12-03"
+dateStatus: placeholder
 ---
 
 # Sen Iskry: Basen bez wody
