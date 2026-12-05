@@ -164,6 +164,11 @@
       "materialId": "5b7000ed-21f0-582a-95c1-bbf634771034",
       "materialType": "dream",
       "slug": "magazyn-zapasowych-grawitacji"
+    },
+    {
+      "materialId": "1a598b89-a182-5bab-8033-636eb654fa7d",
+      "materialType": "dream",
+      "slug": "piec-do-wypalania-kierunkow"
     }
   ]
 }
