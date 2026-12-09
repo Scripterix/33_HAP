@@ -203,6 +203,36 @@
       "materialType": "idea",
       "slug": "nic-przyczyny-automatyzacja",
       "sourceMaterialId": "14603461-f12d-45c4-92a0-7c2c2e265db3"
+    },
+    {
+      "materialId": "631e327e-541d-5367-987e-b6f4d3b67dc9",
+      "materialType": "dream",
+      "slug": "basen-bez-wody"
+    },
+    {
+      "materialId": "18362d3d-d88f-56b0-9ae0-a90c0eb77221",
+      "materialType": "dream",
+      "slug": "hotel-ktory-wyplynal"
+    },
+    {
+      "materialId": "5b7000ed-21f0-582a-95c1-bbf634771034",
+      "materialType": "dream",
+      "slug": "magazyn-zapasowych-grawitacji"
+    },
+    {
+      "materialId": "0fce45d8-1a1a-589f-a2a6-6aa99056e4a3",
+      "materialType": "dream",
+      "slug": "miasto-po-przecinku"
+    },
+    {
+      "materialId": "1a598b89-a182-5bab-8033-636eb654fa7d",
+      "materialType": "dream",
+      "slug": "piec-do-wypalania-kierunkow"
+    },
+    {
+      "materialId": "27a15ecb-b20c-5ca9-a572-2008b5eec1d9",
+      "materialType": "dream",
+      "slug": "zapach-miejsca-ktorego-jeszcze-nie-ma"
     }
   ]
 }
