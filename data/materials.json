@@ -192,6 +192,17 @@
       "materialId": "126d794a-8f35-4032-a4ce-63f2eed20dd5",
       "materialType": "dream",
       "slug": "miasto-o-stalym-ziarnie"
+    },
+    {
+      "materialId": "14603461-f12d-45c4-92a0-7c2c2e265db3",
+      "materialType": "dream",
+      "slug": "nic-przyczyny"
+    },
+    {
+      "materialId": "8404985a-1a31-41f1-8d5f-5eb759b03a7f",
+      "materialType": "idea",
+      "slug": "nic-przyczyny-automatyzacja",
+      "sourceMaterialId": "14603461-f12d-45c4-92a0-7c2c2e265db3"
     }
   ]
 }
