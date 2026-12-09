@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-09 — Iteracja 02D: import produkcyjny
+
+- Zaimportowano sześć nowych snów z niezmienionymi UUID DOT-a; ponowny dry-run wykrywa je jako `IDENTICAL`.
+- Rejestr HAP zawiera 25 snów, 18 pomysłów i 8 sidecarów. Alias „Nić przyczyny” oraz brak wpisu źródłowego „Miasta o stałym ziarnie” pozostają jawne do uzgodnienia.
+- Audyt `dist` nie wykrył sekretów ani danych rejestrowych; sześć nowych tras jest zbudowanych.
+
+## Registry Reconciliation Refinement — 2026-12-09
+- Dopuszczono wąską normalizację redakcyjną dla prefiksu H1, powtarzających się pustych linii poza code fence oraz wskazanego tytułu sekcji; bez zmiany oryginalnych plików.
+- Raport pokazuje surowe, techniczne i redakcyjne hashe oraz osobno rozpoznaje brak źródłowej rejestracji „Miasta o stałym ziarnie”.
+- Po świeżym dry-run: 6 NEW, 14 EQUIVALENT (3 techniczne, 11 redakcyjnych), 1 ALIAS, 0 konfliktów treści/tożsamości, 1 brakująca rejestracja.
+- Dodano `--new-only` do jawnego apply oraz testy regresji chroniące interpunkcję, tytuły, akapity i fenced code.
+- Przygotowano plan importu 6 nowych materiałów; bez rzeczywistego importu.
+
+## Registry Reconciliation Engine — 2026-12-09
+- Po autoryzowanym fetchu odświeżono `main` i `archive/sny-iskry`; refy nie zmieniły SHA względem lokalnego stanu.
+- Importer klasyfikuje tożsamość i treść, rozpoznaje równoważność LF/CRLF, zachowuje konflikty treści/metadanych i zapisuje jawne mapowania aliasów w `data/registry/reconciliation.json` tylko przy `--apply`.
+- Dry-run: 6 NEW, 3 EQUIVALENT, 1 ALIAS, 11 CONTENT_CONFLICT, 1 INVALID; bez rzeczywistego importu i bez zapisu ledgeru.
+- Uzupełniono testy scalania, mapowań, idempotencji, zachowania relacji oraz izolacji konfliktów.
+
+## DOT Dream Importer Core — 2026-12-09
+- Rozszerzono rejestrację o zewnętrzny `materialId` z zachowaniem kompatybilności ręcznego CLI.
+- Dodano lokalny importer z jednego commita archiwum, dry-run domyślny, walidację, wykrywanie duplikatów/konfliktów i import pojedynczych rekordów bez nadpisywania.
+- Opisano własność rejestru HAP, bieżące konflikty i przyszły przebieg CI w `docs/dream-importer.md`; nie wykonano importu rzeczywistych materiałów.
+
 ## Model Migration — 2026-12-09
 - Przeniesiono domyślny model Writera na GPT-6 Luna z `reasoning.effort=low` i `max_output_tokens=7000`.
 - Dodano aktualny cennik Luna, z cache write 30m/12h i stawkami dla kontekstu ponad 272k; historyczne sidecary i stawki pozostawiono bez zmian.

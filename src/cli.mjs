@@ -7,6 +7,7 @@ import { getModelPricing } from '../config/model-pricing.mjs';
 import { findMaterial, findMaterialById, loadMaterialRegistry, saveMaterialRegistry } from './lib/material-registry.mjs';
 import { createGenerationRun, loadAllGenerationSidecars, loadGenerationSidecar, saveGenerationSidecar } from './lib/generation-metadata.mjs';
 import { registerDream as registerDreamMaterial, loadRegisteredDream } from './lib/dream-registration.mjs';
+import { importDreamArchive, DEFAULT_SOURCE_REF } from './lib/dream-importer.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dreams = path.join(root, 'sny-iskry');
@@ -163,14 +164,39 @@ async function registerDream(filename) {
   console.log(`Material ID: ${material.materialId}`);
 }
 
+async function importDreams(args) {
+  let dryRun = true;
+  let mode = null;
+  let sourceRef = DEFAULT_SOURCE_REF;
+  let newOnly = false;
+  for (const argument of args) {
+    if (argument === '--dry-run' || argument === '--apply') {
+      if (mode && mode !== argument) throw new Error('Wybierz tylko jedną opcję: --dry-run albo --apply.');
+      mode = argument;
+      dryRun = argument === '--dry-run';
+    } else if (argument.startsWith('--source-ref=')) {
+      sourceRef = argument.slice('--source-ref='.length);
+    } else if (argument === '--new-only') {
+      newOnly = true;
+    } else {
+      throw new Error(`Nieznana opcja importu snów: ${argument}`);
+    }
+  }
+  const report = await importDreamArchive({ repositoryRoot: root, projectRoot: root, ref: sourceRef, dryRun, newOnly });
+  console.log(JSON.stringify(report, null, 2));
+  if (report.items.some(item => item.status === 'conflict' || item.status === 'error')) process.exitCode = 1;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const [command, arg] = process.argv.slice(2);
+    const [command, ...args] = process.argv.slice(2);
+    const arg = args[0];
     if (command === 'list') await list();
     else if (command === 'check') await check();
     else if (command === 'writer') await writer(arg);
     else if (command === 'dream' || command === 'dream:generate') await dream();
     else if (command === 'dream:register') await registerDream(arg);
-    else throw new Error('Komendy: npm run list | check | dream:register -- PLIK.md | dream[:generate] | writer -- PLIK.md');
+    else if (command === 'dream:import') await importDreams(args);
+    else throw new Error('Komendy: npm run list | check | dream:register -- PLIK.md | dream:import [--dry-run|--apply] [--new-only] [--source-ref=REF] | dream[:generate] | writer -- PLIK.md');
   } catch (e) { console.error('Błąd:', e.message); process.exitCode = 1; }
 }

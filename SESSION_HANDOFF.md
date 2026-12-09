@@ -1,5 +1,67 @@
 # SESSION_HANDOFF — 33_HAP
 
+## Sesja 2026-12-09 — Iteracja 02D: Production Import & Registry Closeout
+
+**Wynik:** wykonano autoryzowany fetch; `origin/main` pozostał na `1da53497c9b899987c3b253b07cdcecb3bec8a0b`, archiwum DOT na `3f358c749fe1a07aaee50a94f6b82cb016b098ce`. Zabezpieczono wcześniejszą ręczną publikację „Nić przyczyny” i jej pomysł/sidecar. Następnie wykonano `npm run dream:import -- --apply --new-only` dla sześciu UUID zgodnych z planem 02C: `631e327e-541d-5367-987e-b6f4d3b67dc9`, `18362d3d-d88f-56b0-9ae0-a90c0eb77221`, `5b7000ed-21f0-582a-95c1-bbf634771034`, `0fce45d8-1a1a-589f-a2a6-6aa99056e4a3`, `1a598b89-a182-5bab-8033-636eb654fa7d`, `27a15ecb-b20c-5ca9-a572-2008b5eec1d9`. Oryginalne Markdown i identyfikatory DOT-a zachowano.
+
+**Rejestr:** stan po imporcie to 25 snów, 18 pomysłów i 8 sidecarów. Ponowny dry-run: `NEW=0`, `IDENTICAL=6`, `EQUIVALENT=14`, `ALIAS=1`, `CONTENT_CONFLICT=0`, `IDENTITY_CONFLICT=0`, `INVALID=0`, `MISSING_SOURCE_REGISTRATION=1`. Brak rekordu „Miasta o stałym ziarnie” nadal jest raportowany (bez generowania UUID i bez zmiany archiwum); nie blokuje sześciu poprawnych importów. `--new-only` nie zapisuje mapowania aliasu „Nić przyczyny”; produkcyjny UUID `14603461-f12d-45c4-92a0-7c2c2e265db3` pozostaje bez zmian. Uzgodnienie aliasu i brakującej rejestracji są otwarte.
+
+**Kontrole:** `npm test` PASS (51/51), `npm run check` PASS (25 snów, 18 pomysłów, 8 sidecarów), `npm run build` PASS (45 stron), `git diff --check` PASS. Audyt 47 build artefaktów: same HTML/CSS, brak wzorców sekretów, klucza skonfigurowanego lub prywatnych plików danych; wszystkie sześć nowych tras znajduje się w `dist`. Build nie uruchamia Writer/API.
+
+**Git i publikacja:** zmiany mają zostać zapisane w trzech logicznych commitach: ręczna publikacja „Nić przyczyny”, mechanizm importu/uzgadniania oraz sześć importowanych materiałów. Push i weryfikacja Cloudflare Pages pozostają do wykonania w ramach autoryzacji Iteracji 02D. Bez force push, merge gałęzi ani zmian archiwum.
+
+**Następny krok:** dokończyć trzy commity, zwykły push na `main`, a potem sprawdzić odpowiedź i sześć publicznych tras `https://33-hap.pages.dev/`. Nie rozpoczynać Actions ani Writera.
+
+## Sesja 2026-12-09 — Iteracja 02C: Registry Reconciliation Refinement
+
+**Cel i granice:** bezpiecznie klasyfikować redakcyjne różnice wskazane w rewizji DOT. Autoryzowany fetch wykonał się; `origin/main` pozostał `1da53497c9b899987c3b253b07cdcecb3bec8a0b`, `origin/archive/sny-iskry` pozostał `3f358c749fe1a07aaee50a94f6b82cb016b098ce`.
+
+**Wynik dry-run:** `NEW=6`, `EQUIVALENT=14` (3 techniczne, 11 redakcyjnych), `ALIAS=1`, `CONTENT_CONFLICT=0`, `IDENTITY_CONFLICT=0`, `MISSING_SOURCE_REGISTRATION=1`, `INVALID=0`. 11 równoważności redakcyjnych wynikają z prefiksu `Sen Iskry:` w głównym H1; `miasto-wynajelo-pogode` zawiera dodatkowo wskazaną zamianę wiersza pogrubionego na H2. Normalizer ma też testy pustych linii. Nie normalizuje zmian interpunkcji, tytułu, granicy akapitu, metadanych ani zawartości fenced code. Surowe i porównawcze SHA-256 są w raporcie.
+
+**Miasto o stałym ziarnie:** lokalny materiał `miasto-o-stalym-ziarnie.md`, UUID `126d794a-8f35-4032-a4ce-63f2eed20dd5`, ma zgodną zawartość z plikiem archiwalnym. Brak rekordu/UUID w archiwalnym `materials.json`; importer klasyfikuje to jako `MISSING_SOURCE_REGISTRATION`, nie generuje UUID i nie zmienia źródła.
+
+**Implementacja:** rozszerzono normalizację porównawczą o wyłącznie określone warianty redakcyjne: prefiks głównego H1, powtarzające się puste wiersze poza fenced code i dokładny wiersz `**Zajezdnia Pogód Odroczonych**` jako H2. Oryginały pozostają nietknięte. Raport zawiera oryginalny hash, techniczny hash i redakcyjny hash. Dodano `--new-only`, aby przyszły apply mógł ograniczyć skutki do sześciu nowych rekordów bez mapowania aliasu „Nić przyczyny”.
+
+**Plan:** [docs/iteration-02c-import-plan.md](docs/iteration-02c-import-plan.md) wymienia sześć plików i UUID DOT-a. Planowany command po odrębnej zgodzie: `node src/cli.mjs dream:import --apply --new-only --source-ref=origin/archive/sny-iskry`. Nie wykonano importu, zapisu ledgeru, API, commita ani pushu.
+
+**Kontrole:** `npm test` PASS (51/51), `npm run check` PASS (19 snów, 18 pomysłów, 8 sidecarów), `npm run build` PASS (39 stron), `git diff --check` PASS. Dry-run zwraca kod 1, bo raportuje brak rejestracji źródłowej „Miasta o stałym ziarnie”; klasyfikacje/liczniki są poprawne.
+
+**Git:** `main`, HEAD `1da5349`. Zachowano wcześniejsze zmiany użytkownika: modyfikację `data/materials.json`, staged `sny-iskry/nic-przyczyny.md`, nieśledzone pomysł i sidecar. Working tree pozostaje nieczysty.
+
+**Następny krok:** osobno autoryzować rzeczywisty import, odświeżyć ref i powtórzyć dry-run. Kontynuować tylko, jeśli sześć UUID nadal jest `NEW`; użyć `--new-only`. Brakujący rekord „Miasta o stałym ziarnie” powinien uzupełnić DOT w swoim rejestrze.
+
+## Sesja 2026-12-09 — Iteracja 02B: Registry Reconciliation Engine
+
+**Cel i granice:** lokalnie uzgodnić niezależne rejestry DOT/HAP bez zastępowania `materials.json`. Użytkownik autoryzował fetch. Fetch `origin/main` i `origin/archive/sny-iskry` zakończył się, ale SHA pozostały odpowiednio `1da53497c9b899987c3b253b07cdcecb3bec8a0b` i `3f358c749fe1a07aaee50a94f6b82cb016b098ce`; nie wykonano merge, pushu ani wdrożenia. Bez Writera/API, masowego importu i Actions.
+
+**Wynik świeżego dry-run:** `NEW=6`, `IDENTICAL=0`, `EQUIVALENT=3`, `ALIAS=1`, `CONTENT_CONFLICT=11`, `IDENTITY_CONFLICT=0`, `INVALID=1`. Trzy `EQUIVALENT` różnią się wyłącznie LF/CRLF; normalizacja jest jawna i nie zapisuje treści. Jedenaście rekordów ma różnice treści przy tym samym UUID: `cywilizacja-nieomylna`, `drzwi-ktore-pojawily-sie-po-przejsciu`, `godzina-ktorej-nikt-nie-przezyl`, `krawcowa-nocy`, `latarnia-strona-jutra`, `miasto-wynajelo-pogode`, `ocean-na-lisciu`, `orkiestra-swiata`, `piekarnia-nastepnego-dnia`, `republika-głosowały-cienie`, `targ-pietnastu-sekund`. To decyzje człowieka; żaden tekst nie został zmieniony.
+
+**Nazwy i metadane:** 15 istniejących rekordów mają zgodny slug pliku i wpis rejestru; 6 kolejnych to nowe materiały archiwalne. Jedyny plik archiwalny bez rekordu to `miasto-o-stalym-ziarnie.md`, którego treść odpowiada lokalnemu materiałowi. W 15 porównanych istniejących rekordach wykryto frontmatter po obu stronach i 0 różnic frontmatter; trzy techniczne równoważności dotyczą końców linii LF/CRLF. Nie wykryto aliasów nazw w istniejących wpisach.
+
+**Szczególne przypadki:** „Nić przyczyny” ma archiwalne ID `4d5fe2ed-f2bd-559f-9c10-6897f3f4a73e` i produkcyjne `14603461-f12d-45c4-92a0-7c2c2e265db3`. Surowe hashe różnią się (`3f3ff6…` vs `3539df…`), ale treść po normalizacji LF/CRLF jest identyczna; klasyfikacja `ALIAS`. Nie mapowano ID i nie ruszano wcześniejszego staged pliku ani rejestru użytkownika. `miasto-o-stalym-ziarnie.md` ma równoważny lokalny materiał, ale nie ma wpisu w archiwalnym `data/materials.json`; bez archiwalnego UUID otrzymuje `INVALID`, nie alias.
+
+**Implementacja:** rozszerzono `dream-importer.mjs` o jawne klasyfikacje semantyczne, raport skrótu liczników, ograniczoną normalizację (LF/CRLF, BOM, NFC, jeden końcowy EOL), kontrolę metadanych Markdown i kandydatów aliasów. Metadane różniące się przy zgodnej treści literackiej wymagają przeglądu i nie tworzą mapowania. `data/registry/reconciliation.json` zapisuje wyłącznie jawnie zastosowane, jednoznaczne mapowania źródłowy→produkcyjny UUID z refem, SHA, slugiem, hashem, klasyfikacją i stanem rozstrzygnięcia. Rejestr jest walidowany; powielone lub sprzeczne mapowania zatrzymują operację. Konflikty poszczególnych materiałów nie blokują importu innych unikalnych rekordów.
+
+**Dokumentacja i testy:** zaktualizowano README, `docs/dream-importer.md`, ROADMAP, CHANGELOG i ten handoff. Dodano testy równoważności LF/CRLF i metadanych, alias ledgeru, idempotencji, konfliktu treści, zachowania relacji oraz niezależnego importu przy konflikcie. Bramki końcowe: `npm test` PASS (47/47), `npm run check` PASS (19 snów, 18 pomysłów, 8 sidecarów), `npm run build` PASS (39 stron), `git diff --check` PASS (ostrzeżenia Git dotyczą wyłącznie LF/CRLF).
+
+**Git i bezpieczeństwo zmian:** gałąź `main`, HEAD `1da5349`, `origin/main` i `origin/archive/sny-iskry` bez zmian po fetchu. Zachować poprzednie zmiany użytkownika: `data/materials.json`, staged `sny-iskry/nic-przyczyny.md`, nieśledzone pomysł i sidecar. Żaden rzeczywisty import, mapping ledger, commit ani push nie został wykonany. Working tree nie jest czysty.
+
+**Następny krok:** przed rzeczywistym importem człowiek powinien rozstrzygnąć 11 różnic treści, a DOT uzupełnić UUID rekordu `miasto-o-stalym-ziarnie`; alias „Nici przyczyny” można zmapować dopiero przy jawnym apply. Zbiorczego importu na tym etapie nie rekomenduję.
+
+## Sesja 2026-12-09 — Iteracja 02A: DOT Integration & Dream Importer Core
+
+**Cel i granice:** przygotować lokalny, idempotentny rdzeń importu snów z gałęzi archiwalnej DOT-a. Nie wykonywano masowego importu, Writera, API, fetch/push, merge ani GitHub Actions.
+
+**Stan początkowy:** `main` na `1da5349`; lokalny ref `origin/main` wskazywał tę samą rewizję. Ref `origin/archive/sny-iskry` miał lokalnie SHA `3f358c749fe1a07aaee50a94f6b82cb016b098ce`; nie został odświeżony. Zachowano zastany stan użytkownika: zmodyfikowany `data/materials.json`, staged `sny-iskry/nic-przyczyny.md`, nieśledzone `automatyzacje-md/nic-przyczyny-automatyzacja.md` i `data/generation/idea/8404985a-1a31-41f1-8d5f-5eb759b03a7f.json`. Nie należy ich resetować ani włączać przypadkowo do przyszłego commita.
+
+**Implementacja:** rozszerzono `registerDream()` o opcjonalny zewnętrzny UUID, atomowe tworzenie pliku i wycofanie nowego pliku w razie błędu; dotychczasowe CLI pozostaje kompatybilne. Dodano `src/lib/dream-importer.mjs` do odczytu rejestru i Markdown z jednego commit SHA, walidacji, planowania, wykrywania duplikatów/konfliktów oraz pojedynczego importu. `node src/cli.mjs dream:import` domyślnie wykonuje dry-run; `--apply` jest jawny. Uzupełniono README, roadmapę, changelog i `docs/dream-importer.md`.
+
+**Dry-run lokalnego archiwum:** 6 materiałów `ready`, 3 `skipped`, 12 `conflict`, 1 `error`; kod wyjścia 1 jest oczekiwany przy konfliktach/błędach. Ref zawiera niespójny przypadek „Nić przyczyny”: archiwalny UUID `4d5fe2ed-f2bd-559f-9c10-6897f3f4a73e`, produkcyjny UUID `14603461-f12d-45c4-92a0-7c2c2e265db3`, a także inną treść. Importer zachowuje produkcyjne ID i treść. W archiwalnym rejestrze brakuje też wpisu dla pliku `miasto-o-stalym-ziarnie.md`. Pozostałe konflikty wynikają głównie z różnic treści między lokalnym stanem `main` a nieodświeżonym refem archiwalnym; wymagają ponownego raportu po autoryzowanym fetchu, przed jakimkolwiek importem.
+
+**Kontrole:** `npm test` PASS (42/42); `npm run check` PASS (19 snów, 18 pomysłów, 8 sidecarów); `npm run build` PASS (39 stron); `git diff --check` PASS z ostrzeżeniami Git o normalizacji LF/CRLF. Working tree zawiera zmiany implementacyjne i dokumentacyjne oraz wszystkie wymienione zmiany użytkownika; niczego nie commitowano ani nie pushowano.
+
+**Następny krok:** przed zastosowaniem importu odświeżyć źródło dopiero po osobnej zgodzie na fetch, ponowić dry-run i rozstrzygnąć konflikt „Nić przyczyny”. Dalsza automatyzacja przez Actions należy do osobnej iteracji.
+
 ## Sesja 2026-12-09 — Iteracja 01B: Luna First Benchmark
 
 **Wynik:** wykonano dokładnie jedno autoryzowane wywołanie OpenAI przez istniejący Writer i src/openai.mjs, bez retry/fallback. Wynik Markdown i sidecar znajdują się w C:/Users/mujlo/AppData/Local/Temp/hap-luna-01b-vxn4td, poza repo; nie zmieniono istniejącej interpretacji ani produkcyjnego data/materials.json i nie publikowano wyniku.

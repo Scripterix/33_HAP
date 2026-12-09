@@ -33,9 +33,14 @@
   - [x] Porównano wynik z historyczną interpretacją GPT-5 mini i zapisano ograniczenia eksperymentu w docs/luna-first-benchmark.md.
   - [x] Nie zmieniono rejestru produkcyjnego, istniejącej interpretacji ani strony; bez pushu.
 - [ ] 0.6 — Autonomous Dream Importer.
-  - [ ] Wykrywać i pobierać nowe pliki MD z `archive/sny-iskry` bez scalania gałęzi.
-  - [ ] Zachowywać oryginalną treść; wykrywać duplikaty również przy różnych nazwach i raportować konflikty.
-  - [ ] Zaprojektować idempotentną rejestrację ze stabilnymi ID i jawnym właścicielem produkcyjnego `data/materials.json`.
+  - [x] 0.6A — Rdzeń lokalnego importera DOT: snapshot z jednego commita, walidacja UUID/slugów, dry-run, konflikty i idempotentna rejestracja z zachowaniem źródłowego ID.
+  - [x] 0.6B — Uzgadnianie rejestrów: klasyfikacja `NEW`/`IDENTICAL`/`EQUIVALENT`/`ALIAS`/konflikty/`INVALID`, bezpieczne porównanie Markdown i ledger mapowań UUID.
+  - [x] 0.6C — Ograniczona normalizacja redakcyjna, surowe i znormalizowane hashe oraz wykrycie brakującej rejestracji źródłowej bez generowania UUID.
+  - [x] 0.6D — Zaimportowano sześć nowych materiałów z zachowaniem UUID DOT-a; ponowny dry-run jest idempotentny.
+  - [ ] Potwierdzić mapowanie UUID aliasu „Nić przyczyny” oraz brakującą rejestrację „Miasta o stałym ziarnie”.
+  - [ ] DOT powinien dodać brakujący wpis dla `miasto-o-stalym-ziarnie.md`; nie dopisywać go jednostronnie do archiwum HAP.
+  - [x] Przed apply odświeżono dry-run; import wykonano w zakresie `--new-only`.
+  - [ ] Dodać integrację CI i bezpieczny PR dopiero w osobnej iteracji; nie scalać gałęzi archiwalnej.
 - [ ] 0.7 — HAP Orchestrator Agent (rozważyć GitHub Actions).
   - [ ] Import, rejestracja, Writer, metryki/koszty, walidacja, testy, build i Pull Request; publikacja po ludzkiej akceptacji.
   - [ ] Ograniczyć uprawnienia, współbieżność i sekrety; zapobiec ponownemu generowaniu tej samej interpretacji.

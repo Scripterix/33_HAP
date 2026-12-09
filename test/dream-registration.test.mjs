@@ -7,6 +7,7 @@ import { registerDream } from '../src/lib/dream-registration.mjs';
 import { writer } from '../src/cli.mjs';
 
 const validDream = '# Sen przygotowany wcześniej\n\n' + 'Treść snu Iskry. '.repeat(12);
+const externalId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
 async function createProject(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), 'hap-dream-registration-'));
@@ -42,6 +43,59 @@ test('ponowny import jest idempotentny i zachowuje istniejący UUID', async t =>
   assert.equal(first.material.materialId, second.material.materialId);
   assert.equal(second.created, false);
   assert.equal(registry.materials.length, 1);
+});
+
+test('rejestruje zewnętrzny materialId, gdy jest podany', async t => {
+  const root = await createProject(t);
+  await writeFile(path.join(root, 'sny-iskry', 'sen-z-dot.md'), validDream);
+
+  const result = await registerDream(root, 'sen-z-dot.md', { materialId: externalId });
+
+  assert.equal(result.material.materialId, externalId);
+  assert.equal(result.created, true);
+});
+
+test('odrzuca zajęty zewnętrzny UUID i nie tworzy wpisu ani pliku', async t => {
+  const root = await createProject(t);
+  const otherId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+  await writeFile(path.join(root, 'sny-iskry', 'nowy.md'), validDream);
+  await writeFile(path.join(root, 'data', 'materials.json'), JSON.stringify({
+    schemaVersion: 1,
+    materials: [
+      { materialId: otherId, materialType: 'dream', slug: 'inny-sen' },
+      { materialId: externalId, materialType: 'dream', slug: 'sen-zarejestrowany' }
+    ]
+  }));
+
+  await assert.rejects(registerDream(root, 'nowy.md', { materialId: externalId }), /jest już używany/);
+  const registry = JSON.parse(await readFile(path.join(root, 'data', 'materials.json'), 'utf8'));
+  assert.equal(registry.materials.length, 2);
+});
+
+test('konflikt sluga przy imporcie wycofuje nowy plik i zachowuje istniejące ID', async t => {
+  const root = await createProject(t);
+  const existingId = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+  await writeFile(path.join(root, 'data', 'materials.json'), JSON.stringify({
+    schemaVersion: 1,
+    materials: [{ materialId: existingId, materialType: 'dream', slug: 'ten-sam-slug' }]
+  }));
+
+  await assert.rejects(registerDream(root, 'ten-sam-slug.md', {
+    materialId: externalId,
+    content: validDream
+  }), /Konflikt materialId/);
+  await assert.rejects(readFile(path.join(root, 'sny-iskry', 'ten-sam-slug.md')), { code: 'ENOENT' });
+  const registry = JSON.parse(await readFile(path.join(root, 'data', 'materials.json'), 'utf8'));
+  assert.equal(registry.materials[0].materialId, existingId);
+});
+
+test('nie przyjmuje niepoprawnego zewnętrznego UUID', async t => {
+  const root = await createProject(t);
+  await writeFile(path.join(root, 'sny-iskry', 'sen.md'), validDream);
+
+  await assert.rejects(registerDream(root, 'sen.md', { materialId: 'nie-uuid' }), /Niepoprawny zewnętrzny materialId/);
+  const registry = JSON.parse(await readFile(path.join(root, 'data', 'materials.json'), 'utf8'));
+  assert.deepEqual(registry.materials, []);
 });
 
 test('zgłasza brak pliku i nie zmienia rejestru', async t => {

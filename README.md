@@ -29,8 +29,17 @@ npm run dev
 
 ## Proces Snów Iskry
 
-1. Przygotuj sen w ChatGPT i zapisz go jako plik Markdown w `sny-iskry/`.
-2. Zarejestruj istniejący plik, aby otrzymał trwały `materialId`:
+Podstawowym źródłem nowych snów jest archiwum DOT-a w gałęzi `archive/sny-iskry`. Importer czyta pliki Markdown i `data/materials.json` z jednego, przypiętego commita; zachowuje źródłowy UUID. Produkcyjny `data/materials.json` pozostaje własnością HAP i otrzymuje wyłącznie pojedyncze, zweryfikowane wpisy.
+
+Najpierw obejrzyj raport bez zmian:
+
+```bash
+node src/cli.mjs dream:import --dry-run
+```
+
+Raport klasyfikuje rekordy jako `NEW`, `IDENTICAL`, `EQUIVALENT`, `ALIAS`, `CONTENT_CONFLICT`, `IDENTITY_CONFLICT`, `INVALID` lub `MISSING_SOURCE_REGISTRATION`. Jawne `--apply --new-only` importuje wyłącznie nowe rekordy. `--apply` bez `--new-only` zapisuje też jednoznaczne mapowania aliasów; konflikty są raportowane, a istniejąca treść nie jest nadpisywana. CLI nie wykonuje fetch ani nie uruchamia API. Szczegóły normalizacji redakcyjnej i pochodzenia opisuje `docs/dream-importer.md`.
+
+Ręczna rejestracja nadal działa. Przygotuj sen w Markdown w `sny-iskry/`, a następnie zarejestruj plik, aby otrzymał trwały `materialId`:
 
    ```bash
    npm run dream:register -- nazwa-snu.md
