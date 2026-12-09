@@ -1,5 +1,19 @@
 # SESSION_HANDOFF — 33_HAP
 
+## Sesja 2026-12-09 — przygotowanie Cloudflare Pages (Iteracja 01)
+
+**Cel:** przygotować lokalne repozytorium do statycznej publikacji przez natywną integrację Cloudflare Pages z GitHub, bez operacji zdalnych.
+
+**Audyt:** lokalny `main` na `87244a5963d65601578d91b6d146c4df2b9e62af`, czysty przed zmianami i równy lokalnemu `origin/main`. Astro ma `output: static`, bez adaptera Cloudflare. CLI zachowuje lokalne komendy Writer/generowania/rejestracji; build ich nie wywołuje. Node lokalnie `v24.16.0`; `wrangler` nie jest zainstalowany.
+
+**Konfiguracja Cloudflare:** użytkownik potwierdził ręczne ustawienie projektu `33-hap`, `https://33-hap.pages.dev`, repozytorium `Scripterix/33_HAP`, branch `main`, Astro, `npm run build`, `dist`, Node `24.16.0`, automatycznych wdrożeń produkcyjnych i wyłączonych Preview. Nie logowano się do panelu Cloudflare; ustawienia panelu pochodzą z potwierdzenia użytkownika.
+
+**Zmiany lokalne:** dodano `.node-version`; zaktualizowano README, ROADMAP, CHANGELOG oraz ten handoff. Nie zmieniano snów, Writera ani danych materiałów. Brak workflow Actions, nowych zależności, adaptera i konfiguracji backendu.
+
+**Weryfikacja:** `npm test` PASS (16/16); `npm run check` PASS (18 snów, 17 pomysłów, 7 sidecarów); `npm run build` PASS (37 stron). Inspekcja `dist`: 39 plików, 452757 bajtów, tylko HTML/CSS; brak podejrzanych nazw plików, wzorców kluczy/API, adresów e-mail, ciągów 10+ cyfr i markerów poufności/publikacji w 38 plikach HTML. Skan markerów nie zastępuje redakcyjnej oceny treści. Publiczna strona odpowiada HTTP 200; wszystkie 38 tras mają tytuły zgodne z lokalnym buildem. Widok sprawdzony przy szerokościach 1038 px i 390 px, bez poziomego przepełnienia; 0 błędów konsoli. `git diff --check` PASS. Nie wykonano API ani importu z gałęzi archiwalnej.
+
+**Następny krok:** zakończyć audyt lokalnych zmian względem `origin/main`, wykonać autoryzowany commit i zwykły push, a następnie potwierdzić stan zdalny i produkcyjny. Iteracji 02 nie rozpoczynać.
+
 ## Sesja 2026-12-04 - przygotowanie repozytorium przed integracja DOT
 
 **Status:** zmiany lokalne zabezpieczone i zintegrowane z aktualnym `origin/main`; naprawa materialId zweryfikowana lokalnie. Bez push.

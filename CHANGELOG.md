@@ -1,5 +1,11 @@
 # Changelog
 
+## Cloudflare Pages — 2026-12-09
+- Przygotowano statyczny build Astro do Cloudflare Pages i przypięto Node.js 24.16.0 w `.node-version`.
+- Opisano docelową natywną integrację GitHub: projekt `33-hap`, produkcja z `main`, build `npm run build`, katalog `dist`, Preview wyłączone.
+- Rozpisano roadmapę importera, orkiestracji, nadzoru i obserwowalności; tych etapów nie implementowano.
+- Użytkownik skonfigurował produkcję; publiczna strona i wszystkie 38 tras buildu zweryfikowane przez HTTP.
+
 ## 0.2.5 — 2026-11-10
 - Ujednolicono nazwę projektu jako „33_HAP — Human-AI Publishing”.
 - Rozdzielono publiczną prezentację interpretacji Writera od późniejszej, opcjonalnej ewaluacji pomysłu.

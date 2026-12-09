@@ -17,8 +17,23 @@
   - [ ] Po przeglądzie człowieka zapisać jego decyzję osobno od statusu technicznego ewaluacji.
 - [ ] 0.4.2 — Po ocenie Etapu A rozważyć `npm run evaluate -- <idea-slug>` generujące propozycję, bez automatycznej decyzji.
 - [ ] 0.4.3 — Później rozważyć wersjonowany loop ponownej ewaluacji bez niszczenia historii.
-- [ ] 0.5 — GitHub → Cloudflare Pages.
-- [ ] 0.6 — Scheduler, monitorowanie kosztów i stanów.
-  - [x] Zapisywanie przyszłych danych `usage` i snapshotu stawek w sidecarach.
-  - [ ] Zebrać prawdziwe dane kosztowe podczas kolejnych autoryzowanych generowań.
-- [ ] 1.0 — Docelowy worker serwerowy / API.
+- [x] 0.5 — Cloudflare Pages (konfiguracja i weryfikacja publicznej strony).
+  - [x] Astro buduje statyczną stronę do `dist`; Node.js 24.16.0 przypięty przez `.node-version`.
+  - [x] Użytkownik potwierdził natywną integrację GitHub dla `Scripterix/33_HAP`, projektu `33-hap`, produkcji z `main` i włączonych wdrożeń produkcyjnych.
+  - [x] Użytkownik potwierdził wyłączenie wszystkich Preview Deployments.
+  - [x] Publiczna strona i wszystkie 38 tras z lokalnego buildu zweryfikowane; widok sprawdzony przy szerokości 1038 px i 390 px.
+- [ ] 0.6 — Autonomous Dream Importer.
+  - [ ] Wykrywać i pobierać nowe pliki MD z `archive/sny-iskry` bez scalania gałęzi.
+  - [ ] Zachowywać oryginalną treść; wykrywać duplikaty również przy różnych nazwach i raportować konflikty.
+  - [ ] Zaprojektować idempotentną rejestrację ze stabilnymi ID i jawnym właścicielem produkcyjnego `data/materials.json`.
+- [ ] 0.7 — HAP Orchestrator Agent (rozważyć GitHub Actions).
+  - [ ] Import, rejestracja, Writer, metryki/koszty, walidacja, testy, build i Pull Request; publikacja po ludzkiej akceptacji.
+  - [ ] Ograniczyć uprawnienia, współbieżność i sekrety; zapobiec ponownemu generowaniu tej samej interpretacji.
+- [ ] 0.8 — Autonomous Supervisor.
+  - [ ] Monitorować procesy, klasyfikować błędy, ponawiać kontrolowanie, analizować anomalie i eskalować decyzje.
+  - [ ] Agent nie może zmieniać własnych uprawnień, limitów kosztów ani zabezpieczeń.
+- [ ] 0.9 — Agent Observatory.
+  - [ ] Oprzeć panel o istniejące metryki i sidecary; pokazać czasy, tokeny, koszty USD/PLN, skuteczność, błędy, ponowienia, wersje, decyzje i udział człowieka.
+- [ ] 1.0 — Ocenić potrzebę serwerowego API po doświadczeniach z orkiestracją; poza bieżącym zakresem.
+
+Dane `usage` i snapshoty stawek są już zapisywane w sidecarach. Prawdziwe dane kosztowe zbierać przy kolejnych autoryzowanych generowaniach.

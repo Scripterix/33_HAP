@@ -2,7 +2,7 @@
 
 **Sen Iskry → pomysł Writera → publikacja.** HAP łączy oryginalne opowieści z publicznymi interpretacjami powstałymi na ich podstawie. Dopiero później człowiek może wybrać pomysł do osobnej ewaluacji, eksperymentu lub projektu.
 
-Projekt działa lokalnie w Node.js i Astro. Repozytorium: [Scripterix/33_HAP](https://github.com/Scripterix/33_HAP). Publikacja w Cloudflare Pages nie jest jeszcze potwierdzona.
+Projekt działa lokalnie w Node.js i Astro. Repozytorium: [Scripterix/33_HAP](https://github.com/Scripterix/33_HAP). Strona działa w Cloudflare Pages pod `https://33-hap.pages.dev`.
 
 ## Katalogi
 
@@ -14,18 +14,18 @@ Projekt działa lokalnie w Node.js i Astro. Repozytorium: [Scripterix/33_HAP](ht
 - `src/pages/` — strony Astro ze snami, pomysłami, powiązaniami między nimi i opisem projektu.
 - `config/` — prompty; `src/cli.mjs` — lokalna automatyzacja.
 
-Obecny zbiór obejmuje 14 snów i 12 pomysłów. Ostatni zweryfikowany build wygenerował 30 stron.
+Aktualną spójność i liczbę materiałów sprawdź przez `npm run check`.
 
 ## Start
 
-Wymaga Node.js 22.10+.
+Wymaga Node.js 22.10+. Repozytorium przypina Node `24.16.0` przez `.node-version`, zgodnie ze środowiskiem lokalnym zweryfikowanym dla konfiguracji Cloudflare Pages.
 
 ```bash
 npm install
 npm run dev
 ```
 
-`npm test` uruchamia testy kosztów i relacji. `npm run check` sprawdza spójność materiałów bez połączenia z API, a `npm run build` buduje statyczną stronę Astro.
+`npm test` uruchamia testy kosztów i relacji. `npm run check` sprawdza spójność materiałów bez połączenia z API, a `npm run build` buduje statyczną stronę Astro do `dist/`. Build nie uruchamia Writera ani nie generuje treści.
 
 ## Proces Snów Iskry
 
@@ -52,5 +52,17 @@ Writer CLI zapisuje interpretację Markdown w `automatyzacje-md/`, zachowuje pow
 Po autoryzowanym wywołaniu API CLI przekazuje `usage` zwrócone przez `src/openai.mjs` do `src/lib/generation-metadata.mjs`. Brak `usage` lub nieznany cennik jest zapisywany jako koszt nieznany, nigdy jako zero.
 
 `npm run dream:generate` to opcjonalne generowanie snu przez API. Dotychczasowa komenda `npm run dream` pozostaje jej aliasem dla kompatybilności. Klucze API pozostają wyłącznie w lokalnym `.env`; projekt nie wykonuje automatycznego pushu ani wdrożenia.
+
+## Cloudflare Pages
+
+Docelowa konfiguracja natywnej integracji GitHub:
+
+- Projekt: `33-hap`, adres `https://33-hap.pages.dev`.
+- Repozytorium: `Scripterix/33_HAP`; gałąź produkcyjna: `main`.
+- Framework: Astro; build: `npm run build`; katalog wynikowy: `dist`.
+- Automatyczne wdrożenia produkcyjne: włączone; Preview branch: `None`.
+- Node.js: `.node-version` (`24.16.0`).
+
+Cloudflare Pages jest skonfigurowane przez natywną integrację GitHub, a strona jest dostępna pod `https://33-hap.pages.dev`. Astro buduje statyczne pliki; nie jest potrzebny adapter Cloudflare ani backend.
 
 Decyzje i zadania: [AGENTS.md](AGENTS.md) · [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md).
