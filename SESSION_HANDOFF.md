@@ -12,7 +12,9 @@
 
 **Weryfikacja:** `npm test` PASS (16/16); `npm run check` PASS (18 snów, 17 pomysłów, 7 sidecarów); `npm run build` PASS (37 stron). Inspekcja `dist`: 39 plików, 452757 bajtów, tylko HTML/CSS; brak podejrzanych nazw plików, wzorców kluczy/API, adresów e-mail, ciągów 10+ cyfr i markerów poufności/publikacji w 38 plikach HTML. Skan markerów nie zastępuje redakcyjnej oceny treści. Publiczna strona odpowiada HTTP 200; wszystkie 38 tras mają tytuły zgodne z lokalnym buildem. Widok sprawdzony przy szerokościach 1038 px i 390 px, bez poziomego przepełnienia; 0 błędów konsoli. `git diff --check` PASS. Nie wykonano API ani importu z gałęzi archiwalnej.
 
-**Następny krok:** zakończyć audyt lokalnych zmian względem `origin/main`, wykonać autoryzowany commit i zwykły push, a następnie potwierdzić stan zdalny i produkcyjny. Iteracji 02 nie rozpoczynać.
+**Git i publikacja:** commit `1545293535599dd51d4fe2cf306fda8e353edfea` (`Prepare HAP for Cloudflare Pages`) wypchnięty zwykłym pushem na `origin/main`. Fetch po pushu potwierdził zgodność SHA i czysty working tree. Po pushu ponownie sprawdzono 38 tras publicznych: HTTP 200 i tytuły zgodne z lokalnym buildem. Nie sprawdzano identyfikatora deploymentu ani panelu Cloudflare; automatyczna konfiguracja pochodzi z potwierdzenia użytkownika.
+
+**Następny krok:** zamknąć tę iterację po zapisaniu handoffu. Nie rozpoczynać Iteracji 02.
 
 ## Sesja 2026-12-04 - przygotowanie repozytorium przed integracja DOT
 
