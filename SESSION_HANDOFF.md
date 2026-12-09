@@ -8,9 +8,11 @@
 
 **Kontrole:** `npm test` PASS (51/51), `npm run check` PASS (25 snów, 18 pomysłów, 8 sidecarów), `npm run build` PASS (45 stron), `git diff --check` PASS. Audyt 47 build artefaktów: same HTML/CSS, brak wzorców sekretów, klucza skonfigurowanego lub prywatnych plików danych; wszystkie sześć nowych tras znajduje się w `dist`. Build nie uruchamia Writer/API.
 
-**Git i publikacja:** zmiany mają zostać zapisane w trzech logicznych commitach: ręczna publikacja „Nić przyczyny”, mechanizm importu/uzgadniania oraz sześć importowanych materiałów. Push i weryfikacja Cloudflare Pages pozostają do wykonania w ramach autoryzacji Iteracji 02D. Bez force push, merge gałęzi ani zmian archiwum.
+**Git i publikacja:** trzy logiczne commity zostały utworzone i wypchnięte zwykłym pushem na `main`: `10adfed` (ręczna publikacja „Nić przyczyny”), `c463417` (importer/uzgadnianie) i `b1be5de` (sześć materiałów). `HEAD` i `origin/main` wskazują `b1be5de0f0095057bec4ea7b1d3cb05ca01665c8`; working tree jest czysty. Force push, merge całej gałęzi archiwalnej i zmiany w archiwum nie były wykonywane.
 
-**Następny krok:** dokończyć trzy commity, zwykły push na `main`, a potem sprawdzić odpowiedź i sześć publicznych tras `https://33-hap.pages.dev/`. Nie rozpoczynać Actions ani Writera.
+**Cloudflare Pages:** sprawdzono produkcję po pushu. `/` zwraca `200`, ale nadal zawiera poprzednią listę (m.in. nie zawiera `basen-bez-wody`); sześć tras `/sny/<slug>/` zwraca tę samą stronę indeksu zamiast zawartości snu. GitHub API nie zwraca statusów wdrożenia dla SHA `b1be5de`. Produkcyjnego wdrożenia nowych materiałów nie można potwierdzić; wymaga sprawdzenia konfiguracji/buildów Pages w Cloudflare.
+
+**Następny krok:** sprawdzić logi i ustawienia projektu `33-hap` w panelu Cloudflare, ustalić dlaczego nowy commit nie został opublikowany, a następnie ponownie zweryfikować stronę i sześć tras. Nie rozpoczynać Actions ani Writera.
 
 ## Sesja 2026-12-09 — Iteracja 02C: Registry Reconciliation Refinement
 
