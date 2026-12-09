@@ -1,5 +1,16 @@
 # Changelog
 
+## Model Migration — 2026-12-09
+- Przeniesiono domyślny model Writera na GPT-6 Luna z `reasoning.effort=low` i `max_output_tokens=7000`.
+- Dodano aktualny cennik Luna, z cache write 30m/12h i stawkami dla kontekstu ponad 272k; historyczne sidecary i stawki pozostawiono bez zmian.
+- Nowe sidecary mogą przechowywać żądany i zwrócony model, reasoning effort, szczegółowe tokeny, czas i status odpowiedzi.
+- Odpowiedź niekompletna lub bez tekstu jest odrzucana; częściowy wynik nie jest zapisywany. Nie uruchomiono generowania API.
+
+## Luna First Benchmark — 2026-12-09
+- Wykonano jedno autoryzowane wywołanie Writera dla „Oceanu na liściu”; wynik i sidecar zapisano wyłącznie w katalogu tymczasowym poza repozytorium.
+- Zapisano hash promptu, metryki API, koszt USD/PLN oraz jakościowe porównanie z wcześniejszym GPT-5 mini w docs/luna-first-benchmark.md.
+- Nie zmieniono istniejącej interpretacji ani produkcyjnego rejestru; nie publikowano wyniku.
+
 ## Cloudflare Pages — 2026-12-09
 - Przygotowano statyczny build Astro do Cloudflare Pages i przypięto Node.js 24.16.0 w `.node-version`.
 - Opisano docelową natywną integrację GitHub: projekt `33-hap`, produkcja z `main`, build `npm run build`, katalog `dist`, Preview wyłączone.

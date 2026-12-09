@@ -47,9 +47,9 @@ Skopiuj `.env.example` do `.env`, ustaw `OPENAI_API_KEY`, a następnie uruchom:
 npm run writer -- sen-o-trzecim-krzesle.md
 ```
 
-Writer CLI zapisuje interpretację Markdown w `automatyzacje-md/`, zachowuje powiązanie ze snem źródłowym i rejestruje dostępne metadane generowania. Domyślna konfiguracja używa GPT-5 mini; historyczny pierwszy test API wykonano na `gpt-4o-mini`.
+Writer CLI zapisuje interpretację Markdown w `automatyzacje-md/`, zachowuje powiązanie ze snem źródłowym i rejestruje metadane generowania. Domyślny model to GPT-6 Luna z `reasoning.effort=low` i limitem 7000 tokenów wyjściowych; wartości można ustawić lokalnie w `.env`. Limit obejmuje także tokeny rozumowania.
 
-Po autoryzowanym wywołaniu API CLI przekazuje `usage` zwrócone przez `src/openai.mjs` do `src/lib/generation-metadata.mjs`. Brak `usage` lub nieznany cennik jest zapisywany jako koszt nieznany, nigdy jako zero.
+Po autoryzowanym wywołaniu API CLI przekazuje model żądany i zwrócony, reasoning effort, tokeny, czas i status do sidecara. Koszt liczy się ze snapshotu stawek; brak danych usage, cache write lub cennika daje koszt nieznany, nigdy zero. GPT-6 Luna (Standard, do 272k input tokens): $0.10/1M input, $0.01 cached input, $0.125 cache write 30m, $0.25 cache write 12h i $0.50 output. Powyżej 272k odpowiedzi stosują opublikowane stawki long-context. Wynik kontrolowanego porównania z GPT-5 mini opisano w docs/luna-first-benchmark.md; tekst wygenerowany w eksperymencie pozostał poza repozytorium.
 
 `npm run dream:generate` to opcjonalne generowanie snu przez API. Dotychczasowa komenda `npm run dream` pozostaje jej aliasem dla kompatybilności. Klucze API pozostają wyłącznie w lokalnym `.env`; projekt nie wykonuje automatycznego pushu ani wdrożenia.
 

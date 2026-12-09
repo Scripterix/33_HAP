@@ -6,7 +6,8 @@ import { isMaterialId, UUID_PATTERN } from './material-registry.mjs';
 import { writeJsonAtomic } from './atomic-json.mjs';
 
 const RUN_PURPOSES = new Set(['dream_generation', 'idea_interpretation', 'editing']);
-const COST_REASONS = new Set(['missing_usage', 'unknown_pricing', 'invalid_usage']);
+const COST_REASONS = new Set(['missing_usage', 'incomplete_usage', 'unknown_pricing', 'invalid_usage']);
+const GENERATION_STATUSES = new Set(['completed', 'incomplete', 'failed', 'cancelled']);
 
 export function validateGenerationSidecar(sidecar) {
   const errors = [];
@@ -28,9 +29,36 @@ export function validateGenerationSidecar(sidecar) {
     if (run.rateSnapshot !== null) {
       const rates = [run.rateSnapshot?.inputUsdPerMillion, run.rateSnapshot?.cachedInputUsdPerMillion, run.rateSnapshot?.outputUsdPerMillion];
       if (!rates.every(value => Number.isFinite(value) && value >= 0)) errors.push(`Niepoprawny snapshot stawek dla ${run.runId}.`);
+      if (run.rateSnapshot?.cacheWriteInputUsdPerMillion !== undefined
+        && (!Number.isFinite(run.rateSnapshot.cacheWriteInputUsdPerMillion) || run.rateSnapshot.cacheWriteInputUsdPerMillion < 0)) {
+        errors.push(`Niepoprawna stawka cache write dla ${run.runId}.`);
+      }
+      if (run.rateSnapshot?.cacheWriteInputUsdPerMillion12h !== undefined
+        && (!Number.isFinite(run.rateSnapshot.cacheWriteInputUsdPerMillion12h) || run.rateSnapshot.cacheWriteInputUsdPerMillion12h < 0)) {
+        errors.push(`Niepoprawna stawka cache write 12h dla ${run.runId}.`);
+      }
+      if (run.rateSnapshot?.longContextRates !== undefined) {
+        const longRates = [
+          run.rateSnapshot.longContextRates.inputUsdPerMillion,
+          run.rateSnapshot.longContextRates.cachedInputUsdPerMillion,
+          run.rateSnapshot.longContextRates.cacheWriteInputUsdPerMillion,
+          run.rateSnapshot.longContextRates.cacheWriteInputUsdPerMillion12h,
+          run.rateSnapshot.longContextRates.outputUsdPerMillion
+        ];
+        if (!Number.isInteger(run.rateSnapshot.longContextThresholdInputTokens)
+          || run.rateSnapshot.longContextThresholdInputTokens < 1
+          || longRates.length !== 5
+          || !longRates.every(value => Number.isFinite(value) && value >= 0)) {
+          errors.push(`Niepoprawny snapshot stawek long-context dla ${run.runId}.`);
+        }
+      }
     }
     if (typeof run?.calculatedAt !== 'string' || Number.isNaN(Date.parse(run.calculatedAt))) errors.push(`Niepoprawny calculatedAt dla ${run.runId}.`);
     if (typeof run?.processVersion !== 'string' || !run.processVersion) errors.push(`Brak processVersion dla ${run.runId}.`);
+    if (run.requestedModel !== undefined && (typeof run.requestedModel !== 'string' || !run.requestedModel)) errors.push(`Niepoprawny requestedModel dla ${run.runId}.`);
+    if (run.reasoningEffort !== undefined && (typeof run.reasoningEffort !== 'string' || !run.reasoningEffort)) errors.push(`Niepoprawny reasoningEffort dla ${run.runId}.`);
+    if (run.durationMs !== undefined && (!Number.isFinite(run.durationMs) || run.durationMs < 0)) errors.push(`Niepoprawny durationMs dla ${run.runId}.`);
+    if (run.status !== undefined && !GENERATION_STATUSES.has(run.status)) errors.push(`Niepoprawny status dla ${run.runId}.`);
     if (run.cost === null && !COST_REASONS.has(run.costReason)) errors.push(`Brak prawidłowej przyczyny nieznanego kosztu dla ${run.runId}.`);
     if (run.cost !== null && run.costReason !== null) errors.push(`Koszt i costReason nie mogą występować razem dla ${run.runId}.`);
     if (run.cost !== null && (!Number.isFinite(run.cost?.usd) || run.cost.usd < 0)) errors.push(`Niepoprawny koszt dla ${run.runId}.`);
@@ -38,7 +66,10 @@ export function validateGenerationSidecar(sidecar) {
   return { valid: errors.length === 0, errors };
 }
 
-export function createGenerationRun({ purpose, provider = 'openai', model, usage, rateSnapshot, usdPlnRate = null, processVersion }) {
+export function createGenerationRun({
+  purpose, provider = 'openai', model, requestedModel, reasoningEffort, usage, rateSnapshot,
+  usdPlnRate = null, processVersion, durationMs, status
+}) {
   const normalizedUsage = normalizeUsage(usage);
   const { cost, reason } = calculateRunCost(usage, rateSnapshot, usdPlnRate);
   return {
@@ -51,7 +82,11 @@ export function createGenerationRun({ purpose, provider = 'openai', model, usage
     cost,
     costReason: reason,
     calculatedAt: new Date().toISOString(),
-    processVersion
+    processVersion,
+    ...(requestedModel ? { requestedModel } : {}),
+    ...(reasoningEffort ? { reasoningEffort } : {}),
+    ...(durationMs !== undefined ? { durationMs } : {}),
+    ...(status ? { status } : {})
   };
 }
 

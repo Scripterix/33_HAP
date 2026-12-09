@@ -1,5 +1,35 @@
 # SESSION_HANDOFF — 33_HAP
 
+## Sesja 2026-12-09 — Iteracja 01B: Luna First Benchmark
+
+**Wynik:** wykonano dokładnie jedno autoryzowane wywołanie OpenAI przez istniejący Writer i src/openai.mjs, bez retry/fallback. Wynik Markdown i sidecar znajdują się w C:/Users/mujlo/AppData/Local/Temp/hap-luna-01b-vxn4td, poza repo; nie zmieniono istniejącej interpretacji ani produkcyjnego data/materials.json i nie publikowano wyniku.
+
+**Odtwarzalność:** użyto niezmienionego config/writer.md (SHA-256 8f0c636cc1e995484d1061669aca4c103720eb67e813a6f2758fe7c529d1173b) oraz źródła z commita 02d5aa0, historycznego sprzed generowania (SHA-256 d1d761f4d21785c5f92e50b3a56ca10c334c5afe1f40d08fafe42c0369324f13). Hash wejścia a43e877b40d4b45402fa105b908d7850dbd7a5a1d411d031be730f344c47ed27; połączonego promptu 468251ae83864e27769aa464ea433b7c6a0cc06f8d0a6de393b713b3410ca66a. Dokładna historyczna wersja promptu jest w lokalnej historii, ale stary run nie zachował własnego hasha.
+
+**Metryki:** requested/returned gpt-6-luna; effort low; status completed; input 2793, cached 0, cache write TTL 30m 2790 / 12h 0, output 1894 (w tym reasoning 86), total 4687; czas 15785 ms. Koszt $0.00129605 / 0.005302529365 PLN, kurs NBP 4.0913 PLN/USD (tabela z 2026-12-08). Snapshot cen obejmuje cache writes 30m i 12h odrębnie.
+
+**Porównanie:** GPT-5 mini historycznie input 2796, output 4049, koszt $0.008797; brak historycznych reasoning/cache-write/time/status/PLN/hashy. Luna run miał 31.53% mniej sumy input+output (historyczna suma 6845 vs API total 4687) i 85.27% niższy zapisany koszt. Jakościowa punktacja A/B: GPT-5 mini średnio 3.0/5, Luna 3.8/5. Nie była to pełna ślepa ani niezależna ocena. Szczegóły i uzasadnienia są w docs/luna-first-benchmark.md.
+
+**Weryfikacja końcowa:** npm test PASS (27/27); npm run check PASS (18 snów, 17 pomysłów, 7 sidecarów); npm run build PASS (37 stron); git diff --check PASS (ostrzeżenia tylko o LF/CRLF). Unikalny tytuł wyniku nie występuje w dist; eksperyment pozostaje w %TEMP%. Working tree zawiera wyłącznie lokalne zmiany dokumentacji/kodu/testów Iteracji 01A/01B; bez commita i pushu. Iteracja 02 nie rozpoczęta.
+
+## Sesja 2026-12-09 — Iteracja 01A: Model Migration & Luna First
+
+**Stan początkowy:** `main` na `fd6787f` (`origin/main` wskazuje ten sam lokalny ref), working tree czysty. Przeczytano AGENTS i wcześniejszy handoff. Nie wykonano fetchu ani innych operacji zdalnych.
+
+**Weryfikacja modelu:** oficjalna dokumentacja OpenAI potwierdza `gpt-6-luna`, 128000 maksymalnych tokenów wyjściowych, `reasoning.effort=low` oraz stawki Standard za 1M tokenów (do 272k input): input $0.10, cached input $0.01, cache write 30m $0.125 i 12h $0.25, output $0.50. Powyżej 272k: input/cached/30m-write/output $0.20/$0.02/$0.25/$0.75; cache write 12h $0.50. `max_output_tokens` obejmuje reasoning; reasoning tokens w `output_tokens_details` są częścią `output_tokens` i nie wolno dodawać ich ponownie do kosztu.
+
+**Konfiguracja lokalna:** `.env` zawiera oczekiwane wartości `gpt-6-luna`, `7000`, `low`; klucz sprawdzono bez ujawniania. `.env` nie był modyfikowany. `.env.example` nie zawiera sekretu poza przykładowym placeholderem.
+
+**Propozycje DOT:** przeszukano widoczne lokalne refy `origin/archive/sny-iskry` i `origin/feature/hap-evaluation-stage-a`; nie znaleziono propozycji migracji modelu. Różnice gałęzi archiwalnej obejmują rejestr i dodatkowe sny/ewaluację; nie scalano ani nie importowano żadnych plików.
+
+**Zmiany lokalne:** domyślny model i parametry API; walidacja effort i limitu; obsługa statusu `incomplete`/błędnych odpowiedzi bez zapisu częściowego; ceny Luna wraz z cache write; addytywne metadane sidecarów (model żądany/zwrócony, effort, tokeny, czas, status). Starsze snapshoty i dane historyczne pozostają nietknięte. Dodano testy bez sieci/API.
+
+**Eksperyment do późniejszej akceptacji:** sen `ocean-na-lisciu` ma istniejącą interpretację Writera z `gpt-5-mini-2025-08-07`, processVersion `writer-v1`, 2796 input tokens, 4049 output tokens i historycznym kosztem $0.008797. Prompt `config/writer.md` ma ostatnią widoczną zmianę przed tamtym generowaniem. Zalecenie: jedna generacja Luna z tym samym snem i utrwalonym promptem, wynik w katalogu tymczasowym poza repo, bez rejestracji/publikacji; ślepa ocena obu interpretacji w skali 1–5 dla jakości, trafności, oryginalności, praktycznej użyteczności i zgodności z formatem HAP. Porównać tokeny, koszt i czas osobno. Historyczny run nie ma reasoning tokens ani czasu, więc tych pól nie należy dorabiać ani porównywać jako zmierzonych.
+
+**Weryfikacja:** `npm test` PASS (27/27); `npm run check` PASS (18 snów, 17 pomysłów, 7 sidecarów); `npm run build` PASS (37 stron). Audyt `dist`: 39 plików (38 HTML, 1 CSS), 452757 B; bez nazw plików sekretów, typowych wzorców kluczy, dokładnej wartości klucza z `.env`, adresów e-mail ani markerów poufności. `git diff --check` PASS. Build nie wywołuje API.
+
+**Granice i dalszy krok:** bez płatnego generowania, bez modyfikacji treści, bez zmian `.env`, bez importu archiwum i bez pushu. Przed pierwszym porównawczym wywołaniem API uzyskać osobną zgodę. Iteracji 02 nie rozpoczynać.
+
 ## Sesja 2026-12-09 — przygotowanie Cloudflare Pages (Iteracja 01)
 
 **Cel:** przygotować lokalne repozytorium do statycznej publikacji przez natywną integrację Cloudflare Pages z GitHub, bez operacji zdalnych.

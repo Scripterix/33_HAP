@@ -22,6 +22,16 @@
   - [x] Użytkownik potwierdził natywną integrację GitHub dla `Scripterix/33_HAP`, projektu `33-hap`, produkcji z `main` i włączonych wdrożeń produkcyjnych.
   - [x] Użytkownik potwierdził wyłączenie wszystkich Preview Deployments.
   - [x] Publiczna strona i wszystkie 38 tras z lokalnego buildu zweryfikowane; widok sprawdzony przy szerokości 1038 px i 390 px.
+- [x] 0.5A — Model migration: GPT-6 Luna First.
+  - [x] Ustawiono model domyślny, `REASONING_EFFORT`, limit wyjścia i przykład `.env`.
+  - [x] Dodano aktualne stawki Luna oraz obsługę tokenów/cache write bez zmiany historycznych snapshotów.
+  - [x] Rozszerzono sidecary o zwrócony model, model żądany, effort, tokeny, czas i status; nie uzupełniano brakujących danych historycznych.
+  - [x] Dodano testy parametrów Responses API i odpowiedzi niekompletnych; bez wywołania płatnego API.
+  - [x] Zaproponowano porównanie Writera na śnie „Ocean na liściu”; generowanie wymaga osobnej zgody.
+- [x] 0.5B — Jednorazowy benchmark Luna First.
+  - [x] Wykonano jedno wywołanie przez Writer CLI w tymczasowym katalogu; zebrano usage, cache write 30m/12h, czas, status i koszt USD/PLN.
+  - [x] Porównano wynik z historyczną interpretacją GPT-5 mini i zapisano ograniczenia eksperymentu w docs/luna-first-benchmark.md.
+  - [x] Nie zmieniono rejestru produkcyjnego, istniejącej interpretacji ani strony; bez pushu.
 - [ ] 0.6 — Autonomous Dream Importer.
   - [ ] Wykrywać i pobierać nowe pliki MD z `archive/sny-iskry` bez scalania gałęzi.
   - [ ] Zachowywać oryginalną treść; wykrywać duplikaty również przy różnych nazwach i raportować konflikty.

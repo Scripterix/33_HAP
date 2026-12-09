@@ -42,15 +42,19 @@ async function recordGeneration({ root: projectRoot = root, filepath, materialTy
     await saveMaterialRegistry(projectRoot, registry);
   }
 
-  const configuredRate = getModelPricing(result.model);
+  const configuredRate = getModelPricing(result.requestedModel || result.model);
   const usdPlnValue = process.env.USD_PLN_RATE ? Number(process.env.USD_PLN_RATE) : null;
   const run = createGenerationRun({
     purpose,
     model: result.model,
+    requestedModel: result.requestedModel,
+    reasoningEffort: result.reasoningEffort,
     usage: result.usage,
     rateSnapshot: configuredRate,
     usdPlnRate: Number.isFinite(usdPlnValue) && usdPlnValue > 0 ? usdPlnValue : null,
-    processVersion
+    processVersion,
+    durationMs: result.durationMs,
+    status: result.status
   });
   const sidecar = await loadGenerationSidecar(projectRoot, materialType, material.materialId) || {
     schemaVersion: 1,
