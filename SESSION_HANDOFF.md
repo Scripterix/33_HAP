@@ -10,7 +10,7 @@
 
 **Porównanie:** GPT-5 mini historycznie input 2796, output 4049, koszt $0.008797; brak historycznych reasoning/cache-write/time/status/PLN/hashy. Luna run miał 31.53% mniej sumy input+output (historyczna suma 6845 vs API total 4687) i 85.27% niższy zapisany koszt. Jakościowa punktacja A/B: GPT-5 mini średnio 3.0/5, Luna 3.8/5. Nie była to pełna ślepa ani niezależna ocena. Szczegóły i uzasadnienia są w docs/luna-first-benchmark.md.
 
-**Weryfikacja końcowa:** npm test PASS (27/27); npm run check PASS (18 snów, 17 pomysłów, 7 sidecarów); npm run build PASS (37 stron); git diff --check PASS (ostrzeżenia tylko o LF/CRLF). Unikalny tytuł wyniku nie występuje w dist; eksperyment pozostaje w %TEMP%. Working tree zawiera wyłącznie lokalne zmiany dokumentacji/kodu/testów Iteracji 01A/01B; bez commita i pushu. Iteracja 02 nie rozpoczęta.
+**Git, deployment i weryfikacja:** commit 75560a2 (Model Migration & Luna First Benchmark) wypchnięto zwykłym pushem na main; bez force. Gated checks: npm test PASS (27/27), npm run check PASS (18 snów, 17 pomysłów, 7 sidecarów), npm run build PASS (37 stron), git diff --check PASS (ostrzeżenia tylko o LF/CRLF). URL https://33-hap.pages.dev odpowiada HTTP 200, tytuł HAP — Sny Iskry. GitHub API nie zwróciło check run/deploymentu dla SHA; w środowisku nie ma przeglądarki do panelu Cloudflare, tokena API ani Wrangler CLI. Potwierdzono działanie strony, ale nie powiązanie wdrożenia z SHA 75560a2. Wynik eksperymentu nie występuje w dist, pozostaje w %TEMP%. .env nie został dodany do commita. Working tree po pushu czysty. Iteracja 02 nie rozpoczęta.
 
 ## Sesja 2026-12-09 — Iteracja 01A: Model Migration & Luna First
 
