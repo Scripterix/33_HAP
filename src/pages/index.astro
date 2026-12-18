@@ -5,10 +5,10 @@ import ContentCard from '../components/ContentCard.astro';
 import ArchiveToolbar from '../components/ArchiveToolbar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { cardExcerpt } from '../lib/material-metrics.mjs';
+import { dreamTitle } from '../lib/dream-title.mjs';
 const publishedTime = entry => Date.parse(String(entry.data.publishedAt || '')) || 0;
 const sny = (await getCollection('sny')).sort((a,b) => publishedTime(b) - publishedTime(a));
 const pomysly = await getCollection('pomysly');
-const dreamTitle = (entry) => entry.body.match(/^#\s+(.+)$/m)?.[1] || entry.id.replaceAll('-', ' ');
 const linked = (sen) => pomysly.find(p => p.id === `${sen.id}-automatyzacja`);
 ---
 <SiteLayout title="HAP — Sny Iskry" description="Sny Iskry i pomysły zrodzone z opowieści." current="sny">

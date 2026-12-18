@@ -5,11 +5,13 @@ import MaterialInfo from '../../components/MaterialInfo.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { findMaterial, loadMaterialRegistry } from '../../lib/material-registry.mjs';
 import { loadGenerationSidecar } from '../../lib/generation-metadata.mjs';
+import { dreamTitle } from '../../lib/dream-title.mjs';
 export async function getStaticPaths() {
  const sny = await getCollection('sny');
  return sny.map(sen => ({ params: { id: sen.id }, props: { sen } }));
 }
 const { sen } = Astro.props;
+const title = dreamTitle(sen) || 'Tytuł snu do przeglądu';
 const { Content } = await render(sen);
 const pomysly = await getCollection('pomysly');
 const pomysl = pomysly.find(p => p.id === `${sen.id}-automatyzacja`);
@@ -18,7 +20,7 @@ const material = findMaterial(registry, 'dream', sen.id);
 if (!material) throw new Error(`Brak materialId dla snu ${sen.id}.`);
 const metadata = await loadGenerationSidecar(process.cwd(), 'dream', material.materialId);
 ---
-<SiteLayout title="Sen Iskry — HAP" current="sny">
+<SiteLayout title={`${title} — Sen Iskry | HAP`} current="sny">
 <div class="material-header">
   <p class="eyebrow">Sen Iskry · oryginalna opowieść</p>
   <div class="material-tools"><MaterialInfo materialType="dream" body={sen.body} metadata={metadata} /></div>

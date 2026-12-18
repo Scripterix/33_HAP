@@ -6,6 +6,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { findMaterial, findMaterialById, loadMaterialRegistry } from '../../lib/material-registry.mjs';
 import { loadGenerationSidecar } from '../../lib/generation-metadata.mjs';
 import { findActiveEvaluation, validateEvaluations } from '../../lib/evaluation-validation.mjs';
+import { dreamTitle } from '../../lib/dream-title.mjs';
 export async function getStaticPaths() {
  const pomysly = await getCollection('pomysly');
  return pomysly.filter(p=>p.id.endsWith('-automatyzacja')).map(p => ({ params: { id: p.id }, props: { pomysl: p } }));
@@ -20,7 +21,7 @@ if (!sourceMaterial) throw new Error(`Brak źródłowego snu dla pomysłu ${pomy
 const sourceId = sourceMaterial.slug;
 const sny = await getCollection('sny');
 const sen = sny.find(s=>s.id===sourceId);
-const sourceTitle = sen?.body.match(/^#\s+(.+)$/m)?.[1] || sourceId.replaceAll('-',' ');
+const sourceTitle = dreamTitle(sen) || 'Tytuł snu do przeglądu';
 const metadata = await loadGenerationSidecar(process.cwd(), 'idea', material.materialId);
 const evaluations = (await getCollection('ewaluacje')).filter(item => item.data?.evaluationId);
 const evaluationValidation = validateEvaluations(evaluations, registry);

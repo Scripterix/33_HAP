@@ -5,11 +5,12 @@ import ContentCard from '../../components/ContentCard.astro';
 import ArchiveToolbar from '../../components/ArchiveToolbar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { cardExcerpt } from '../../lib/material-metrics.mjs';
+import { dreamTitle } from '../../lib/dream-title.mjs';
 const publishedTime = entry => Date.parse(String(entry.data.publishedAt || '')) || 0;
 const pomysly = (await getCollection('pomysly')).filter(p => p.id.endsWith('-automatyzacja')).sort((a,b) => publishedTime(b) - publishedTime(a));
 const sny = await getCollection('sny');
 const sourceId = p => p.id.replace(/-automatyzacja$/, '');
-const sourceTitle = p => sny.find(s=>s.id===sourceId(p))?.body.match(/^#\s+(.+)$/m)?.[1] || sourceId(p).replaceAll('-',' ');
+const sourceTitle = p => dreamTitle(sny.find(s=>s.id===sourceId(p))) || 'Tytuł snu do przeglądu';
 ---
 <SiteLayout title="Pomysły ze snów — HAP" description="Interpretacje Snów Iskry: technologie, społeczeństwo, gospodarka i eksperymenty." current="pomysly">
 <p class="eyebrow">Laboratorium idei</p><h1>Pomysły ze snów</h1><p class="page-intro">Pomysły wyrastają z pytań pozostawionych przez sny. Writer wydobywa z nich problemy i możliwe kierunki. To interpretacje do sprawdzenia, nie gotowe projekty.</p>

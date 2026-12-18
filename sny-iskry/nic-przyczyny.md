@@ -3,7 +3,7 @@ publishedAt: "2026-12-09"
 dateStatus: placeholder
 ---
 
-## Sen Iskry: Nić przyczyny
+# Sen Iskry: Nić przyczyny
 
 Dzwonek w warsztacie zadźwięczał, choć drzwi pozostały zamknięte.
 
