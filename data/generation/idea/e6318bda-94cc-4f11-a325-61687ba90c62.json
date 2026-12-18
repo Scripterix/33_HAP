@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "e6318bda-94cc-4f11-a325-61687ba90c62",
+  "materialType": "idea",
+  "slug": "proba-blekitu-automatyzacja",
+  "runs": [
+    {
+      "runId": "1821501f-d38d-425a-85ee-fc8504123e10",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 1641,
+        "cachedInputTokens": 0,
+        "outputTokens": 2123,
+        "cacheWriteInputTokens": 1638,
+        "cacheWrite30mTokens": 1638,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 80,
+        "totalTokens": 3764
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.00126655,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-18T00:31:46.749Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 17211,
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "9b14db4a-e2fa-456d-a0ae-0a92c22904ff",
+  "materialType": "idea",
+  "slug": "lewa-reka-walca-automatyzacja",
+  "runs": [
+    {
+      "runId": "68ce0b27-fb97-4905-9997-c6bc6a71f486",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 1715,
+        "cachedInputTokens": 0,
+        "outputTokens": 1722,
+        "cacheWriteInputTokens": 1712,
+        "cacheWrite30mTokens": 1712,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 199,
+        "totalTokens": 3437
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.0010753,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-18T00:30:33.923Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 13266,
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<!-- SOURCE: sny-iskry/warstwy-ciszy.md -->
+
+# Przełącznik, którego nie wolno nacisnąć za nas
+
+Kiedy brakuje prądu, kto decyduje, czy ważniejsze jest ogrzewanie ambulatorium, działający silnik czy ciepła kolacja? Na statku z opowieści odpowiedź nie mieści się w sprytnym algorytmie. Ktoś musi ustalić, co znaczy „pilne” — i wziąć odpowiedzialność za to, co zostanie wyłączone.
+
+Czwarty przełącznik, ten bez opisu, można nazwać **warstwą zgody**. Nie dostarcza energii ani jej nie oszczędza. Przypomina, że nie każdą decyzję należy automatyzować, nawet jeśli system potrafi ją podjąć. To rezerwa na sytuacje, w których priorytety są niejasne, dane niepełne albo koszt pomyłki zbyt wysoki.
+
+Współczesne systemy energetyczne już potrafią mierzyć zużycie i sterować częścią urządzeń. Inteligentne liczniki, automatyka budynkowa i lokalne sieci energetyczne mogą ograniczać obciążenie, gdy rośnie zapotrzebowanie. Technicznie da się na przykład przyciemnić oświetlenie, przesunąć ładowanie samochodów lub wyłączyć urządzenia, których praca może poczekać. Trudniejszy problem brzmi: **kto ustala, co może poczekać — i czy użytkownicy o tym wiedzą?**
+
+Wyobraźmy sobie blok mieszkalny podczas awarii sieci. System podtrzymuje windy, oświetlenie klatek i urządzenia medyczne zgłoszone przez mieszkańców. Może też czasowo ograniczyć ładowanie samochodów czy pracę wspólnych pralni. Dla mieszkanki korzystającej z koncentratora tlenu „małe” przesunięcie zasilania może jednak oznaczać coś zupełnie innego niż dla sąsiada, który czeka na naładowanie auta do pracy. Jedna uniwersalna lista priorytetów nie odda wszystkich takich sytuacji.
+
+W codziennym życiu przejrzysty system mógłby zmniejszyć niepewność. Zamiast nagłego wyłączenia urządzeń mieszkaniec widziałby, co jest chronione, co ograniczono i dlaczego. Mógłby wcześniej wskazać potrzeby, które trudno ocenić z zewnątrz. Ale pojawia się ryzyko: kto nie wypełni formularza albo nie ma dostępu do cyfrowych usług, może zostać uznany za osobę bez szczególnych potrzeb. Automatyzacja, która miała ułatwić życie, mogłaby premiować tych, którzy najlepiej znają system.
+
+Dla firm i instytucji to nie tylko kwestia techniki, lecz także odpowiedzialności. Szpital, operator sieci czy zarządca budynku mogliby korzystać z narzędzi pokazujących skutki różnych scenariuszy: które usługi zostaną utrzymane, jak długo wystarczy rezerwa i kto poniesie konsekwencje ograniczeń. Pracownicy nie musieliby za każdym razem zaczynać od zera, ale potrzebowaliby prawa do zakwestionowania rekomendacji. Algorytm może szybko przeliczyć warianty; nie powinien po cichu rozstrzygać, czy wygoda jednych jest ważniejsza od bezpieczeństwa innych.
+
+Tu właśnie przydaje się warstwa zgody. Nie oznacza ona, że człowiek ma ręcznie zatwierdzać każdą zmianę. System mógłby działać samodzielnie w granicach wcześniej ustalonych zasad, a zatrzymać się, gdy pojawi się konflikt wartości albo sytuacja wykraczająca poza te zasady. Taka granica musiałaby być widoczna i sprawdzalna. W przeciwnym razie „człowiek w pętli” stałby się jedynie osobą, która formalnie potwierdza decyzje, których nie ma czasu zrozumieć.
+
+W większej skali podobne rozwiązania mogłyby zmienić sposób myślenia o energii: od pytania „ile możemy zużyć?” do pytania „jakie usługi chcemy chronić, kiedy zasobów zabraknie?”. To może pomóc społecznościom lepiej przygotować się na awarie i ograniczyć marnotrawstwo. Może też ujawnić nierówności, które normalnie pozostają ukryte: kto ma zapasowe źródło zasilania, kto może pracować z domu, a kto jest zależny od urządzeń działających bez przerwy.
+
+To jednak wizja, nie gotowy przepis na zarządzanie siecią. Źle ustawione priorytety mogłyby utrwalić istniejące nierówności, a manipulowane dane — przekonać system, że czyjaś potrzeba jest mniej pilna, niż jest w rzeczywistości. Dlatego zanim podobne reguły trafiłyby do krytycznej infrastruktury, należałoby sprawdzić je w małej, bezpiecznej skali.
+
+Pierwszy prototyp dałoby się zbudować w kilka dni: prostą stronę, do której użytkownicy wpisują fikcyjne urządzenia, ich znaczenie i dopuszczalny czas przerwy. Program symulowałby ograniczony budżet energii i pokazywał, co zostaje wyłączone według dwóch zestawów reguł — na przykład „najpierw oszczędzaj to, co najmniej pilne” oraz „nie wyłączaj niczego, jeśli deklarowana potrzeba nie została oceniona”. Wyniki można porównać z decyzjami grupy mieszkańców lub pracowników instytucji: sprawdzić, czy rozumieją wybory systemu, czy dostrzegają pominięte potrzeby i czy potrafią wskazać, kiedy algorytm powinien się zatrzymać. Taki eksperyment nie sterowałby prawdziwym zasilaniem. Badałby coś wcześniejszego i równie ważnego: czy zasady podziału są zrozumiałe i akceptowalne dla ludzi, których dotyczą.
+
+Czwarty przełącznik być może nie powinien oznaczać „nie rób nic”. Powinien przypominać: „zatrzymaj się, bo nie wiemy jeszcze, czyja potrzeba jest ważniejsza”. **Jaką zasadę wpisalibyście na takim przełączniku, żeby chronił ludzi, nie zamieniając się w kolejną biurokratyczną blokadę?**

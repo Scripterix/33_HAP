@@ -233,6 +233,83 @@
       "materialId": "27a15ecb-b20c-5ca9-a572-2008b5eec1d9",
       "materialType": "dream",
       "slug": "zapach-miejsca-ktorego-jeszcze-nie-ma"
+    },
+    {
+      "materialId": "b3ab34e4-f586-59cd-b86f-9d6a5e1a5ce4",
+      "materialType": "dream",
+      "slug": "kieszen-na-decyzje"
+    },
+    {
+      "materialId": "9827dbe8-4c64-5542-8f08-7ba1ebeceedc",
+      "materialType": "dream",
+      "slug": "lewa-reka-walca"
+    },
+    {
+      "materialId": "7660717c-e12f-5e4d-934e-ac523981e7d6",
+      "materialType": "dream",
+      "slug": "mapa-z-wasow"
+    },
+    {
+      "materialId": "cfd633d6-3407-51b4-8d19-b0e04a1c12f4",
+      "materialType": "dream",
+      "slug": "margines-dla-doroslych"
+    },
+    {
+      "materialId": "bbd5c3c5-7b0b-52df-a1fe-25e1f26bd63b",
+      "materialType": "dream",
+      "slug": "po-drugiej-stronie-zdjecia"
+    },
+    {
+      "materialId": "5a88d246-13ea-5eb8-8f27-d662610160c4",
+      "materialType": "dream",
+      "slug": "proba-blekitu"
+    },
+    {
+      "materialId": "b4a11902-9cd9-59ee-bbd0-3ba28a902d54",
+      "materialType": "dream",
+      "slug": "warstwy-ciszy"
+    },
+    {
+      "materialId": "fb081c16-8138-4cc4-8358-aecd8b646b8b",
+      "materialType": "idea",
+      "slug": "kieszen-na-decyzje-automatyzacja",
+      "sourceMaterialId": "b3ab34e4-f586-59cd-b86f-9d6a5e1a5ce4"
+    },
+    {
+      "materialId": "9b14db4a-e2fa-456d-a0ae-0a92c22904ff",
+      "materialType": "idea",
+      "slug": "lewa-reka-walca-automatyzacja",
+      "sourceMaterialId": "9827dbe8-4c64-5542-8f08-7ba1ebeceedc"
+    },
+    {
+      "materialId": "fb603868-2ef4-490c-a859-8e4641fdc076",
+      "materialType": "idea",
+      "slug": "mapa-z-wasow-automatyzacja",
+      "sourceMaterialId": "7660717c-e12f-5e4d-934e-ac523981e7d6"
+    },
+    {
+      "materialId": "576411c2-80e2-49cf-a4da-19d6941d8e40",
+      "materialType": "idea",
+      "slug": "margines-dla-doroslych-automatyzacja",
+      "sourceMaterialId": "cfd633d6-3407-51b4-8d19-b0e04a1c12f4"
+    },
+    {
+      "materialId": "a7f49d4a-5bfe-4e98-a855-c82d5e3e53a3",
+      "materialType": "idea",
+      "slug": "po-drugiej-stronie-zdjecia-automatyzacja",
+      "sourceMaterialId": "bbd5c3c5-7b0b-52df-a1fe-25e1f26bd63b"
+    },
+    {
+      "materialId": "e6318bda-94cc-4f11-a325-61687ba90c62",
+      "materialType": "idea",
+      "slug": "proba-blekitu-automatyzacja",
+      "sourceMaterialId": "5a88d246-13ea-5eb8-8f27-d662610160c4"
+    },
+    {
+      "materialId": "3b885efe-500b-413d-97f1-e37dc4267b14",
+      "materialType": "idea",
+      "slug": "warstwy-ciszy-automatyzacja",
+      "sourceMaterialId": "b4a11902-9cd9-59ee-bbd0-3ba28a902d54"
     }
   ]
 }
