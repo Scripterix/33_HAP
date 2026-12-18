@@ -37,6 +37,8 @@
   - [x] 0.6B — Uzgadnianie rejestrów: klasyfikacja `NEW`/`IDENTICAL`/`EQUIVALENT`/`ALIAS`/konflikty/`INVALID`, bezpieczne porównanie Markdown i ledger mapowań UUID.
   - [x] 0.6C — Ograniczona normalizacja redakcyjna, surowe i znormalizowane hashe oraz wykrycie brakującej rejestracji źródłowej bez generowania UUID.
   - [x] 0.6D — Zaimportowano sześć nowych materiałów z zachowaniem UUID DOT-a; ponowny dry-run jest idempotentny.
+  - [x] 0.6E — Zaimportowano kolejnych siedem snów DOT-a oraz siedem interpretacji Writera Luna z UUID, relacjami i sidecarami.
+  - [x] 0.6F — Ujednolicono tytuły z frontmatter i nagłówków Markdown na kartach, stronach snów i relacjach pomysłów; zweryfikowano 32 sny.
   - [ ] Potwierdzić mapowanie UUID aliasu „Nić przyczyny” oraz brakującą rejestrację „Miasta o stałym ziarnie”.
   - [ ] DOT powinien dodać brakujący wpis dla `miasto-o-stalym-ziarnie.md`; nie dopisywać go jednostronnie do archiwum HAP.
   - [x] Przed apply odświeżono dry-run; import wykonano w zakresie `--new-only`.
@@ -52,3 +54,13 @@
 - [ ] 1.0 — Ocenić potrzebę serwerowego API po doświadczeniach z orkiestracją; poza bieżącym zakresem.
 
 Dane `usage` i snapshoty stawek są już zapisywane w sidecarach. Prawdziwe dane kosztowe zbierać przy kolejnych autoryzowanych generowaniach.
+
+## EVO literackie — propozycja, bez implementacji
+
+- [ ] Potwierdzić, czy Scheduled Tasks i DOT mogą niezawodnie przekazać osobno V1, raport EVO i final oraz zachować pochodzenie.
+- [ ] Uzgodnić miejsce, dostęp i zasady retencji artefaktów przed rozpoczęciem pilotażu.
+- [ ] Po osobnej akceptacji przeprowadzić 10-run pilot; odnotować braki, zachowanie V1 i kompletność danych.
+- [ ] Ocenić dowody oraz nakład pracy przed decyzją o rozszerzeniu do około 30 snów lub budowie podglądu.
+- [ ] Meta-EVO i UI obserwatorium pozostają poza zakresem do czasu przeglądu pilotażu.
+
+Specyfikacje: [docs/evo-recuirment.md](docs/evo-recuirment.md) i [docs/hap-evo-observatory.md](docs/hap-evo-observatory.md).

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-18 — Import siedmiu snów i zamknięcie sesji HAP
+
+- Zaimportowano siedem snów DOT-a i siedem interpretacji Writera Luna; uzupełniono rejestr i zapisano sidecary. Nie uruchamiano kolejnych generowań podczas zamknięcia.
+- Ujednolicono tytuły w kartach, szczegółach i relacjach źródłowych; dodano regresje dla wszystkich 32 snów i siedmiu nowych formatów tytułów.
+- Zapisano propozycje przyszłego EVO Observatory. Pilot, Scheduled Tasks i UI nie zostały wdrożone.
+- Weryfikacja zamknięcia: 32 sny, 25 pomysłów, 15 sidecarów; 54 testy, walidacja i build zaliczone.
+
+## 2026-12-18 — Tytuły snów z treści źródłowej
+
+- Dodano wspólny resolver tytułów z frontmatter, nagłówków Markdown i pogrubionego wiersza; prezentacja usuwa opcjonalny prefiks `Sen Iskry:`.
+- Karty, strony szczegółowe i relacje pomysłów korzystają z tytułu źródłowego, bez zgadywania ze sluga.
+- Test regresji sprawdza komplet 32 snów i siedem nowych tytułów DOT-a.
+
 ## 2026-12-09 — Iteracja 02D: import produkcyjny
 
 - Zaimportowano sześć nowych snów z niezmienionymi UUID DOT-a; ponowny dry-run wykrywa je jako `IDENTICAL`.

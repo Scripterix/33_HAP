@@ -242,3 +242,29 @@ Stan konkretnych sesji, najnowsze na górze. Stałe zasady: [AGENTS.md](AGENTS.m
 **Ostatnia potwierdzona weryfikacja lokalna:** 11 snów, 11 pomysłów, 26 stron; `npm run check` oraz `npm run build` zakończyły się powodzeniem przed pierwszym pushem. Nie potwierdza to wykonania wszystkich poprawek interfejsu.
 
 **Wynik końcowy:** szczegóły i aktualne wyniki testów zapisano w sesji 2026-11-10 powyżej.
+# Sesja 2026-12-18 — Tytuły snów po imporcie DOT
+
+**Cel:** naprawić tytuły kart i relacji siedmiu zaimportowanych snów bez zmiany slugów, UUID, adresów ani literackiej treści.
+
+**Diagnoza i zmiany:** źródłem był fallback w widokach Astro, który czytał wyłącznie H1 i w pozostałych formatach wyświetlał slug. Dodano `src/lib/dream-title.mjs` (frontmatter `title`, nagłówki H1-H6, samodzielny pogrubiony wiersz, usunięcie prefiksu `Sen Iskry:`) i transformację mdast Sätteri usuwającą prefiks z renderowanego tytułu. Lista snów, strony szczegółowe oraz lista i szczegół pomysłu używają resolvera. Dodano testy wszystkich 32 snów i dokładne oczekiwania dla siedmiu nowych tytułów. `docs/evo-recuirment.md` oraz literackie pliki pozostają zachowane.
+
+**Weryfikacja:** `npm test` PASS (54/54); `npm run check` PASS (32 sny, 18 pomysłów, 8 sidecarów); `npm run build` PASS (52 strony); `git diff --check` PASS (ostrzeżenia Git dotyczą normalizacji LF/CRLF). Wygenerowany HTML sprawdzono dla „Próby błękitu”, „Lewej ręki walca”, „Po drugiej stronie zdjęcia” i strony pomysłu „Godziny, której nikt nie przeżył”. W każdym przypadku tytuł zawiera polskie znaki, nie ma prefiksu i odpowiada tytułowi na karcie/powiązaniu.
+
+**Stan Git:** `main` startował z `9cec542`, jeden commit przed `origin/main`; zachowano importowane pliki i lokalne dokumenty. Nie wykonano commita, pushu ani wywołań Writera/API. Pliki `import-report.txt` i `import-apply-report.txt` pozostają poza zakresem zmian.
+
+**Stan końcowy:** 32/32 sny mają rozpoznany tytuł; brak przypadków do ręcznego przeglądu. Siedem nowych tytułów: „Kieszeń na decyzję”, „Lewa ręka walca”, „Mapa z wąsów”, „Margines dla dorosłych”, „Po drugiej stronie zdjęcia”, „Próba błękitu”, „Warstwy ciszy”. Nie zmieniono slugów ani UUID. Bez commita, pushu, Writera/API; raportów importera nie dodano do zmian.
+
+**Następny krok:** przegląd i ewentualny commit tylko na wyraźne polecenie.
+## Sesja 2026-12-18 — Zamknięcie 02E, import i EVO
+
+**Zakres i stan materiałów:** kontynuacja z `main` / `9cec542`, jeden commit przed `origin/main` (po autoryzowanym fetchu remote nadal `c8cc6e6`, bez rozbieżności). Zastano 32 sny, 25 pomysłów i 15 sidecarów; `automatyzacje-md/README.md` to plik instrukcyjny, nie 26. pomysł. Siedem nowych snów ma komplet interpretacji Luna, wpisów w rejestrze i sidecarów.
+
+**Przegląd treści i bezpieczeństwa:** przeczytano siedem nowych interpretacji; poprawiono pojedynczy obcy znak w słowie „że”. Sidecary potwierdzają `idea_interpretation`, `gpt-6-luna`, status completed oraz usage i koszt. Audyt wzorców sekretów w 61 plikach `dist` i nowych materiałach nie znalazł trafień; `dist` nie zawiera raportów ani sidecar JSON. Tymczasowe `import-report.txt` i `import-apply-report.txt` pozostają poza stagingiem.
+
+**Zmiany i dokumentacja:** Title Resolver obsługuje frontmatter, H1-H6 i pogrubiony tytuł; usuwa `Sen Iskry:` z kart i renderowanego nagłówka. Dodano regresje dla wszystkich 32 snów i siedmiu nowych. README, ROADMAP, CHANGELOG oraz dokumenty EVO opisują rzeczywisty stan: EVO Observatory jest propozycją, bez implementacji, pilotażu i zmian Scheduled Tasks.
+
+**Weryfikacja:** `npm test` PASS (54/54); `npm run check` PASS (32 sny, 25 pomysłów, 15 sidecarów); `npm run build` PASS (59 stron); `git diff --check` PASS (ostrzeżenia dotyczą normalizacji LF/CRLF). Lokalne trasy i tytuły siedmiu snów i pomysłów sprawdzono względem wygenerowanego `dist`.
+
+**Publikacja:** commity i zwykły push do wykonania po końcowym audycie stagingu. Nie uruchomiono Writera/API; nie modyfikowano archiwum DOT-a, Scheduled Tasks ani konfiguracji Cloudflare.
+
+**Następny krok:** wykonać trzy logiczne commity, wypchnąć `main`, sprawdzić produkcyjne trasy i zapisać deployment SHA tylko wtedy, gdy jest potwierdzony.

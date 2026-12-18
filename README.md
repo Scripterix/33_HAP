@@ -10,9 +10,11 @@ Projekt działa lokalnie w Node.js i Astro. Repozytorium: [Scripterix/33_HAP](ht
 - `automatyzacje-md/` — interpretacje i pomysły Writera prezentowane w publicznej sekcji „Pomysły ze snów”.
 - `ewaluacje-md/` — opcjonalne, osobne dokumenty ewaluacji wybranych pomysłów.
 - `data/materials.json` — rejestr stabilnych identyfikatorów i relacji między materiałami.
-- `data/generation/` — sidecary rzeczywistych danych `usage`, stawek i kosztów przyszłych generowań.
+- `data/generation/` — sidecary generowania, w tym 15 zapisanych pomysłów Writera z danymi `usage`, stawek i kosztów.
 - `src/pages/` — strony Astro ze snami, pomysłami, powiązaniami między nimi i opisem projektu.
 - `config/` — prompty; `src/cli.mjs` — lokalna automatyzacja.
+
+Stan katalogu po imporcie z 2026-12-18: 32 sny, 25 interpretacji Writera i 15 sidecarów. Aktualne liczby i zgodność rejestru sprawdza `npm run check`. Wspólny resolver tytułów snów opisano w [docs/dream-titles.md](docs/dream-titles.md).
 
 Aktualną spójność i liczbę materiałów sprawdź przez `npm run check`.
 
@@ -75,3 +77,7 @@ Docelowa konfiguracja natywnej integracji GitHub:
 Cloudflare Pages jest skonfigurowane przez natywną integrację GitHub, a strona jest dostępna pod `https://33-hap.pages.dev`. Astro buduje statyczne pliki; nie jest potrzebny adapter Cloudflare ani backend.
 
 Decyzje i zadania: [AGENTS.md](AGENTS.md) · [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md).
+
+## EVO literackie
+
+EVO i proponowane obserwatorium pozostają dokumentacją przyszłego eksperymentu, nie wdrożoną funkcją. Najpierw należy potwierdzić wiarygodny obieg V1, raportu, finalu i lekcji oraz zasady przechowywania; dopiero wyniki pilotażu mogą uzasadnić osobny podgląd. Zobacz [EVO i rekurencyjne doskonalenie](docs/evo-recuirment.md) i [HAP EVO Observatory](docs/hap-evo-observatory.md).
