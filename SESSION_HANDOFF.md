@@ -265,6 +265,10 @@ Stan konkretnych sesji, najnowsze na górze. Stałe zasady: [AGENTS.md](AGENTS.m
 
 **Weryfikacja:** `npm test` PASS (54/54); `npm run check` PASS (32 sny, 25 pomysłów, 15 sidecarów); `npm run build` PASS (59 stron); `git diff --check` PASS (ostrzeżenia dotyczą normalizacji LF/CRLF). Lokalne trasy i tytuły siedmiu snów i pomysłów sprawdzono względem wygenerowanego `dist`.
 
-**Publikacja:** commity i zwykły push do wykonania po końcowym audycie stagingu. Nie uruchomiono Writera/API; nie modyfikowano archiwum DOT-a, Scheduled Tasks ani konfiguracji Cloudflare.
+**Git i commity:** po fetchu `origin/main` wskazywał `c8cc6e6`; historia była liniowa (`4 0`, bez rozbieżności). Zwykłym pushem opublikowano trzy commity robocze: `8b9895a` (import), `64cda7c` (Title Resolver), `e0c0eba` (EVO i dokumentacja). Weryfikacja bezpośrednio po pushu: `HEAD` i `origin/main` oba `e0c0ebaace6f2ff0680235272bc021a60448cb77`. Dodatkowy commit niżej zapisuje tylko końcowy raport sesji.
 
-**Następny krok:** wykonać trzy logiczne commity, wypchnąć `main`, sprawdzić produkcyjne trasy i zapisać deployment SHA tylko wtedy, gdy jest potwierdzony.
+**Produkcja:** po pushu `e0c0eba` strona główna, indeks pomysłów i wszystkie 14 tras siedmiu nowych snów/pomysłów zwróciły HTTP 200. Karty, tytuły stron i nagłówki szczegółów zgadzają się z tytułami źródłowymi; nie ma prefiksu `Sen Iskry:`. GitHub nie zwrócił statusów ani workflow runs dla SHA; zawartość produkcji jest zgodna z lokalnym buildem, lecz konkretnego SHA deploymentu Cloudflare nie udało się potwierdzić.
+
+**Stan końcowy:** 32 sny, 25 pomysłów, 15 sidecarów; `npm test` 54/54, `npm run check` PASS, `npm run build` 59 stron, `git diff --check` PASS. Skan 61 plików `dist` nie znalazł sekretów, raportów, sidecarów ani JSON. `.env` nie został dodany. Dwa lokalne raporty importera pozostają nieśledzone i poza commitami. Bez Writera/API, zmian Scheduled Tasks, archiwum DOT-a ani konfiguracji Cloudflare.
+
+**Następny krok:** brak; zamknięcie sesji. EVO Observatory pozostaje propozycją bez implementacji.
