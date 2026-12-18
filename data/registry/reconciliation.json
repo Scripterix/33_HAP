@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "mappings": [
+    {
+      "sourceMaterialId": "4d5fe2ed-f2bd-559f-9c10-6897f3f4a73e",
+      "targetMaterialId": "14603461-f12d-45c4-92a0-7c2c2e265db3",
+      "slug": "nic-przyczyny",
+      "sourceRef": "origin/archive/sny-iskry",
+      "sourceCommit": "8ca30ecc52948c40eb148d917d13bcc9c983c975",
+      "contentHash": "3f3ff6160a1553509c600d3da89590493bfd379d7c0316ce14101e61de939a66",
+      "sourceRawHash": "3f3ff6160a1553509c600d3da89590493bfd379d7c0316ce14101e61de939a66",
+      "editorialContentHash": "923d1cffa4c721b68dd0d7aa082a81129b60a4c4e47ca5df31fb333e5cf80705",
+      "classification": "ALIAS",
+      "resolutionStatus": "confirmed-equivalence"
+    }
+  ]
+}

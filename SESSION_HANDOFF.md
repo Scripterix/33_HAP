@@ -1,5 +1,17 @@
 # SESSION_HANDOFF — 33_HAP
 
+## Sesja 2026-12-09 — Iteracja 02E: Deployment Verification & Registry Closeout
+
+**Git i źródło DOT:** przed pracą working tree był czysty na `main` / `origin/main` SHA `c5ca9020c85cc10472a11f64c90f7654a610d71a`. Autoryzowany fetch odświeżył `origin/archive/sny-iskry` do `8ca30ecc52948c40eb148d917d13bcc9c983c975`; `main` pozostał bez zmian.
+
+**Uzgodnienie rejestru:** dry-run na świeżym archiwum zakończył się kodem 0: `NEW=0`, `IDENTICAL=6`, `EQUIVALENT=15` (4 techniczne, 11 redakcyjnych), `ALIAS=1`, brak konfliktów i `MISSING_SOURCE_REGISTRATION=0`. Archiwalny rejestr zawiera teraz UUID „Miasta o stałym ziarnie”; jego materiał odpowiada istniejącemu HAP. Zapisano lokalny ledger `data/registry/reconciliation.json`: źródłowy UUID „Nici przyczyny” `4d5fe2ed-f2bd-559f-9c10-6897f3f4a73e` mapuje na produkcyjny UUID `14603461-f12d-45c4-92a0-7c2c2e265db3`, slug `nic-przyczyny`, ref/SHA archiwum `origin/archive/sny-iskry` / `8ca30ecc52948c40eb148d917d13bcc9c983c975`, status `confirmed-equivalence`. `materials.json`, plik snu, UUID i relacje pozostały nietknięte. Apply wykonano przez istniejący `importDreamArchive()` z no-op `registerDreamFn`, aby apply jedynie zapisał alias i nie przepisywał równoważnych bajtowo plików. Powtórzenie nie tworzy drugiego mapowania.
+
+**Kontrole:** `npm test` PASS (51/51), `npm run check` PASS (25 snów, 18 pomysłów, 8 sidecarów), `npm run build` PASS (45 stron; Node lokalny `v24.16.0`), `git diff --check` PASS. Bez Writera, API ani zmian treści literackiej.
+
+**Cloudflare Pages:** po pustym commicie `c8cc6e6f6029536d3615becdc18b704e608fa5fd` natywna integracja uruchomiła check `Cloudflare Pages`; zakończył się `success`. Deployment `145ec995-e93b-4a55-a9e9-8d5ef3fb7371`, URL `https://145ec995.33-hap.pages.dev`, branch `main`, SHA `c8cc6e6`. Sprawdzono URL wdrożenia i stały adres produkcyjny `https://33-hap.pages.dev`: `/` i wszystkie sześć nowo zaimportowanych tras zwracają unikalne strony snów z HTTP 200; sprawdzono też „Nić przyczyny”, „Miasto o stałym ziarnie” i „Ocean na liściu”. GitHub check podał link do logów w Cloudflare Dashboard; nie zmieniano ustawień Cloudflare. Repo nie zawiera konfiguracji Wrangler, Wrangler nie jest zainstalowany.
+
+**Stan końcowy:** commit/push dotyczył wyłącznie pustego commita integracyjnego. `HEAD` i `origin/main` wskazują `c8cc6e6`; wcześniejsze lokalne modyfikacje `SESSION_HANDOFF.md`, `docs/dream-importer.md` i nieśledzony `data/registry/reconciliation.json` pozostały poza nim. Ledger mapowania aliasu jest więc na razie lokalny, nieopublikowany. Iteracja 03 nie została rozpoczęta.
+
 ## Sesja 2026-12-09 — Iteracja 02D: Production Import & Registry Closeout
 
 **Wynik:** wykonano autoryzowany fetch; `origin/main` pozostał na `1da53497c9b899987c3b253b07cdcecb3bec8a0b`, archiwum DOT na `3f358c749fe1a07aaee50a94f6b82cb016b098ce`. Zabezpieczono wcześniejszą ręczną publikację „Nić przyczyny” i jej pomysł/sidecar. Następnie wykonano `npm run dream:import -- --apply --new-only` dla sześciu UUID zgodnych z planem 02C: `631e327e-541d-5367-987e-b6f4d3b67dc9`, `18362d3d-d88f-56b0-9ae0-a90c0eb77221`, `5b7000ed-21f0-582a-95c1-bbf634771034`, `0fce45d8-1a1a-589f-a2a6-6aa99056e4a3`, `1a598b89-a182-5bab-8033-636eb654fa7d`, `27a15ecb-b20c-5ca9-a572-2008b5eec1d9`. Oryginalne Markdown i identyfikatory DOT-a zachowano.

@@ -31,13 +31,11 @@ Dry-run jest domyślny. `--apply` jest jawny i importuje pojedynczo wyłącznie 
 - Import pliku i rejestracja nowego materiału używają atomowego zapisu oraz wycofania nowego pliku przy błędzie. Tryb dry-run nie zapisuje rejestru ani plików.
 - `registerDream()` przy imporcie tworzy plik bez nadpisywania, rejestruje przekazany UUID, a w razie błędu usuwa nowo utworzony plik. Dotychczasowe wywołanie CLI pozostaje kompatybilne i generuje UUID przez `randomUUID()`.
 
-## Bieżące ograniczenie
+## Stan rejestru — 2026-12-09
 
-Aktualny dry-run 2026-12-09 na `origin/archive/sny-iskry` (`3f358c749fe1a07aaee50a94f6b82cb016b098ce`) wykazał: `NEW=6`, `EQUIVALENT=14` (3 techniczne, 11 redakcyjnych), `ALIAS=1`, `CONTENT_CONFLICT=0`, `IDENTITY_CONFLICT=0`, `MISSING_SOURCE_REGISTRATION=1`. „Nić przyczyny” ma inne archiwalne UUID (`4d5fe2ed-f2bd-559f-9c10-6897f3f4a73e`) niż produkcyjne (`14603461-f12d-45c4-92a0-7c2c2e265db3`), ale zgodny znormalizowany hash; produkcyjny materiał pozostaje bez zmian. „Miasto o stałym ziarnie” ma zgodny lokalny materiał `126d794a-8f35-4032-a4ce-63f2eed20dd5`, lecz nie ma UUID w źródłowym rejestrze DOT. Oznaczamy je jako brakującą rejestrację źródłową, bez generowania ID i bez zmiany archiwum.
+Dry-run świeżo pobranego `origin/archive/sny-iskry` (`8ca30ecc52948c40eb148d917d13bcc9c983c975`) zwrócił: `NEW=0`, `IDENTICAL=6`, `EQUIVALENT=15` (4 techniczne, 11 redakcyjnych), `ALIAS=1`, `CONTENT_CONFLICT=0`, `IDENTITY_CONFLICT=0`, `MISSING_SOURCE_REGISTRATION=0`, `INVALID=0`. DOT uzupełnił wpis „Miasta o stałym ziarnie”; jego rekord jest równoważny istniejącemu materiałowi HAP.
 
-11 równoważności redakcyjnych obejmuje prefiks H1 `Sen Iskry:`; dla `miasto-wynajelo-pogode` również wariant pogrubionego tytułu sekcji i H2. Zachowano oryginalne SHA i dodano hashe porównawcze. Nie wykryto różnic metadanych w 15 istniejących rekordach. Szczegóły dry-run są w raporcie JSON; nie importowano materiałów ani nie zapisano ledgeru.
-
-Plan importu sześciu nowych rekordów z listą UUID i preflightem: [iteration-02c-import-plan.md](iteration-02c-import-plan.md).
+Ledger `data/registry/reconciliation.json` mapuje archiwalne ID „Nici przyczyny” `4d5fe2ed-f2bd-559f-9c10-6897f3f4a73e` na produkcyjne `14603461-f12d-45c4-92a0-7c2c2e265db3`. Materiał, produkcyjny UUID i `materials.json` pozostają bez zmian. Plan sześciu materiałów z 02C oraz wynik importu opisuje [iteration-02c-import-plan.md](iteration-02c-import-plan.md).
 
 ## Przygotowanie do uruchomienia w chmurze
 
