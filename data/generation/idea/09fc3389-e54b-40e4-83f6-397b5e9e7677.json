@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "09fc3389-e54b-40e4-83f6-397b5e9e7677",
+  "materialType": "idea",
+  "slug": "lodowisko-na-scianie-automatyzacja",
+  "runs": [
+    {
+      "runId": "d4b6ecc1-20e4-4524-9824-65a39ec3c8b4",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 2162,
+        "cachedInputTokens": 0,
+        "outputTokens": 1991,
+        "cacheWriteInputTokens": 2159,
+        "cacheWrite30mTokens": 2159,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 159,
+        "totalTokens": 4153
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.001265675,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-28T23:04:43.141Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 16432,
+      "status": "completed"
+    }
+  ]
+}

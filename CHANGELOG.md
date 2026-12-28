@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — Import snów DOT-a i interpretacje Writera
+
+- Z gałęzi `archive/sny-iskry` dodano 11 nowych snów z zachowaniem źródłowych treści i UUID.
+- Writer wygenerował 10 interpretacji w `automatyzacje-md/`, zarejestrowano je i zapisano sidecary. API odmówiło generacji dla „Nieba pod chodnikiem” błędem `invalid_prompt`; nie ponawiano wywołania.
+- Poprawiono przypadkowe fragmenty cyrylicy w pięciu wygenerowanych interpretacjach.
+- Regresja tytułów obejmuje 43 sny. Weryfikacja: 54 testy, 43 sny, 35 pomysłów, 25 sidecarów i build 80 stron zaliczone.
+
 ## 2026-12-18 — Import siedmiu snów i zamknięcie sesji HAP
 
 - Zaimportowano siedem snów DOT-a i siedem interpretacji Writera Luna; uzupełniono rejestr i zapisano sidecary. Nie uruchamiano kolejnych generowań podczas zamknięcia.

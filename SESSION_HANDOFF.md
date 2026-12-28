@@ -1,5 +1,17 @@
 # SESSION_HANDOFF — 33_HAP
 
+## Sesja 2026-12-28 — Import z gałęzi archiwalnej DOT-a
+
+**Cel:** sprawdzić właściwą gałąź źródłową DOT-a i przygotować brakujące sny do publikacji w `main`.
+
+**Źródło i zmiany:** lokalny `main` oraz GitHub `main` wskazywały `527d36f` z 18 grudnia. Gałąź `archive/sny-iskry` wskazuje `b62c72f` z 28 grudnia i jest rozbieżna z `main` (30 commitów tylko po stronie archiwum i 17 tylko po stronie `main`). Nie scalano całej gałęzi. Próba odświeżenia lokalnego refa nie powiodła się, ponieważ `.git/FETCH_HEAD` jest tylko do odczytu. Przez GitHub API pobrano selektywnie 11 nowych plików snów z 18–28 grudnia oraz zarejestrowano je z oryginalnymi UUID DOT-a. Plików literackich nie edytowano.
+
+**Writer:** po wyraźnej zgodzie użytkownika Writer wygenerował 10 interpretacji w `automatyzacje-md/` i sidecary. API odmówiło dla `niebo-pod-chodnikiem.md` błędem `invalid_prompt`. Nie zmieniano promptu i nie ponawiano wywołania. Kontrola jakości wykryła przypadkowe fragmenty cyrylicy w pięciu wynikach. Poprawiono je redakcyjnie na polski i ponownie przeskanowano 10 plików. Nie zmieniano snów źródłowych.
+
+**Weryfikacja:** regresja obejmuje 43 sny. `npm test` PASS (54/54), `npm run check` PASS (43 sny, 35 pomysłów, 25 sidecarów), `npm run build` PASS (80 stron), `git diff --check` PASS. Build zawiera 11 nowych stron snów i 10 stron interpretacji.
+
+**Git:** zmiany nie są zacommitowane ani wypchnięte. `import-report.txt` i `import-apply-report.txt` są zastanymi plikami poza zakresem. Następny krok to utworzyć lokalny commit z 11 snami, 10 interpretacjami, rejestrem, testem regresji, sidecarami i dokumentacją. Interpretacja „Nieba pod chodnikiem” pozostaje nieutworzona po odmowie API. Nie wykonywać pushu bez osobnej zgody.
+
 ## Sesja 2026-12-09 — Iteracja 02E: Deployment Verification & Registry Closeout
 
 **Git i źródło DOT:** przed pracą working tree był czysty na `main` / `origin/main` SHA `c5ca9020c85cc10472a11f64c90f7654a610d71a`. Autoryzowany fetch odświeżył `origin/archive/sny-iskry` do `8ca30ecc52948c40eb148d917d13bcc9c983c975`; `main` pozostał bez zmian.

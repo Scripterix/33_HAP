@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "9332f4b3-5332-4295-830f-d5a6bcc3fa1f",
+  "materialType": "idea",
+  "slug": "schody-na-spacerze-automatyzacja",
+  "runs": [
+    {
+      "runId": "d78b4109-0835-4c58-84b1-a40ce311a325",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 2124,
+        "cachedInputTokens": 0,
+        "outputTokens": 1817,
+        "cacheWriteInputTokens": 2121,
+        "cacheWrite30mTokens": 2121,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 292,
+        "totalTokens": 3941
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.0011739250000000001,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-28T23:04:06.222Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 15078,
+      "status": "completed"
+    }
+  ]
+}

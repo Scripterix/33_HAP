@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "fa3ff0e4-ab89-4704-b5ab-95f1dd1d4183",
+  "materialType": "idea",
+  "slug": "zmierzch-w-paski-automatyzacja",
+  "runs": [
+    {
+      "runId": "b9ff18d9-2ae5-43c0-892c-81bf19952474",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 2057,
+        "cachedInputTokens": 0,
+        "outputTokens": 1819,
+        "cacheWriteInputTokens": 2054,
+        "cacheWrite30mTokens": 2054,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 92,
+        "totalTokens": 3876
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.0011665500000000001,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-28T23:03:48.853Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 15585,
+      "status": "completed"
+    }
+  ]
+}

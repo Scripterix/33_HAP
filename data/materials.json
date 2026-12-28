@@ -310,6 +310,121 @@
       "materialType": "idea",
       "slug": "warstwy-ciszy-automatyzacja",
       "sourceMaterialId": "b4a11902-9cd9-59ee-bbd0-3ba28a902d54"
+    },
+    {
+      "materialId": "518ca38e-b8d9-5f3a-86f3-2347f575490f",
+      "materialType": "dream",
+      "slug": "miejsce-po-gruszy"
+    },
+    {
+      "materialId": "6685c011-cd11-57ba-8e98-24fecc0de99b",
+      "materialType": "dream",
+      "slug": "ladunek-burzowy"
+    },
+    {
+      "materialId": "08b9b932-4ef8-5488-a8ea-946adc314b56",
+      "materialType": "dream",
+      "slug": "kino-pod-fala"
+    },
+    {
+      "materialId": "f36a09e1-0c25-5b83-8064-2f4c4a6a85d8",
+      "materialType": "dream",
+      "slug": "pierwszy-obrot"
+    },
+    {
+      "materialId": "abc3c491-0d33-57ff-b841-529db3688bac",
+      "materialType": "dream",
+      "slug": "zmierzch-w-paski"
+    },
+    {
+      "materialId": "426ef958-3500-5698-8323-e7810ad15318",
+      "materialType": "dream",
+      "slug": "schody-na-spacerze"
+    },
+    {
+      "materialId": "5a827e63-ca0e-58ed-a54c-f82944968123",
+      "materialType": "dream",
+      "slug": "stol-bez-konca"
+    },
+    {
+      "materialId": "d5076a9e-71b4-518d-8245-863d30b631a4",
+      "materialType": "dream",
+      "slug": "lodowisko-na-scianie"
+    },
+    {
+      "materialId": "9de5abda-950f-5c28-a86e-4e68d1358ec4",
+      "materialType": "dream",
+      "slug": "druga-strona-skaly"
+    },
+    {
+      "materialId": "e53551e0-17e9-5e7f-b9ad-7f5337d04d5f",
+      "materialType": "dream",
+      "slug": "niebo-pod-chodnikiem"
+    },
+    {
+      "materialId": "974354d2-eef9-5b25-befe-d8eca6c4f197",
+      "materialType": "dream",
+      "slug": "ostatnia-soczewka"
+    },
+    {
+      "materialId": "9e73e0e4-4c65-4a71-ae1d-1e787e6d5c11",
+      "materialType": "idea",
+      "slug": "miejsce-po-gruszy-automatyzacja",
+      "sourceMaterialId": "518ca38e-b8d9-5f3a-86f3-2347f575490f"
+    },
+    {
+      "materialId": "cee8eee4-05ca-46a2-957d-f7e8b5107cf0",
+      "materialType": "idea",
+      "slug": "ladunek-burzowy-automatyzacja",
+      "sourceMaterialId": "6685c011-cd11-57ba-8e98-24fecc0de99b"
+    },
+    {
+      "materialId": "81696292-fd48-4605-bce5-8b4029df449d",
+      "materialType": "idea",
+      "slug": "kino-pod-fala-automatyzacja",
+      "sourceMaterialId": "08b9b932-4ef8-5488-a8ea-946adc314b56"
+    },
+    {
+      "materialId": "bc2f4e94-12b9-4ad1-a68c-aab80e4845a1",
+      "materialType": "idea",
+      "slug": "pierwszy-obrot-automatyzacja",
+      "sourceMaterialId": "f36a09e1-0c25-5b83-8064-2f4c4a6a85d8"
+    },
+    {
+      "materialId": "fa3ff0e4-ab89-4704-b5ab-95f1dd1d4183",
+      "materialType": "idea",
+      "slug": "zmierzch-w-paski-automatyzacja",
+      "sourceMaterialId": "abc3c491-0d33-57ff-b841-529db3688bac"
+    },
+    {
+      "materialId": "9332f4b3-5332-4295-830f-d5a6bcc3fa1f",
+      "materialType": "idea",
+      "slug": "schody-na-spacerze-automatyzacja",
+      "sourceMaterialId": "426ef958-3500-5698-8323-e7810ad15318"
+    },
+    {
+      "materialId": "3a02ffb9-8d25-4b4f-bd1a-d815ac74345f",
+      "materialType": "idea",
+      "slug": "stol-bez-konca-automatyzacja",
+      "sourceMaterialId": "5a827e63-ca0e-58ed-a54c-f82944968123"
+    },
+    {
+      "materialId": "09fc3389-e54b-40e4-83f6-397b5e9e7677",
+      "materialType": "idea",
+      "slug": "lodowisko-na-scianie-automatyzacja",
+      "sourceMaterialId": "d5076a9e-71b4-518d-8245-863d30b631a4"
+    },
+    {
+      "materialId": "8c0f30b7-6d62-4682-aace-51f14782a0ee",
+      "materialType": "idea",
+      "slug": "druga-strona-skaly-automatyzacja",
+      "sourceMaterialId": "9de5abda-950f-5c28-a86e-4e68d1358ec4"
+    },
+    {
+      "materialId": "5653039e-4278-4d13-a90c-afd7375222a1",
+      "materialType": "idea",
+      "slug": "ostatnia-soczewka-automatyzacja",
+      "sourceMaterialId": "974354d2-eef9-5b25-befe-d8eca6c4f197"
     }
   ]
 }

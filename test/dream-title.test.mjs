@@ -32,9 +32,9 @@ test('usuwa prefiks tylko z renderowanego nagłówka lub pogrubionego tytułu', 
   assert.equal(replacements.length, 2, 'późniejszy śródtytuł nie jest zmieniany');
 });
 
-test('wszystkie 32 sny mają jednoznaczny tytuł, a siedem nowych zachowuje tytuły DOT-a', async () => {
+test('wszystkie 43 sny mają jednoznaczny tytuł, a nowe sny zachowują tytuły DOT-a', async () => {
   const files = (await readdir(root)).filter(name => name.endsWith('.md')).sort();
-  assert.equal(files.length, 32);
+  assert.equal(files.length, 43);
   const titles = new Map();
   for (const file of files) {
     const body = await readFile(path.join(root, file), 'utf8');
@@ -50,6 +50,17 @@ test('wszystkie 32 sny mają jednoznaczny tytuł, a siedem nowych zachowuje tytu
     'margines-dla-doroslych.md': 'Margines dla dorosłych',
     'po-drugiej-stronie-zdjecia.md': 'Po drugiej stronie zdjęcia',
     'proba-blekitu.md': 'Próba błękitu',
-    'warstwy-ciszy.md': 'Warstwy ciszy'
+    'warstwy-ciszy.md': 'Warstwy ciszy',
+    'miejsce-po-gruszy.md': 'Miejsce po gruszy',
+    'ladunek-burzowy.md': 'Ładunek burzowy',
+    'kino-pod-fala.md': 'Kino pod falą',
+    'pierwszy-obrot.md': 'Pierwszy obrót',
+    'zmierzch-w-paski.md': 'Zmierzch w paski',
+    'schody-na-spacerze.md': 'Schody na spacerze',
+    'stol-bez-konca.md': 'Stół bez końca',
+    'lodowisko-na-scianie.md': 'Lodowisko na ścianie',
+    'druga-strona-skaly.md': 'Druga strona skały',
+    'niebo-pod-chodnikiem.md': 'Niebo pod chodnikiem',
+    'ostatnia-soczewka.md': 'Ostatnia soczewka'
   })) assert.equal(titles.get(file), expected, file);
 });
