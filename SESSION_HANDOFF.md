@@ -10,7 +10,7 @@
 
 **Weryfikacja:** regresja obejmuje 43 sny. `npm test` PASS (54/54), `npm run check` PASS (43 sny, 35 pomysłów, 25 sidecarów), `npm run build` PASS (80 stron), `git diff --check` PASS. Build zawiera 11 nowych stron snów i 10 stron interpretacji.
 
-**Git:** zmiany nie są zacommitowane ani wypchnięte. `import-report.txt` i `import-apply-report.txt` są zastanymi plikami poza zakresem. Następny krok to utworzyć lokalny commit z 11 snami, 10 interpretacjami, rejestrem, testem regresji, sidecarami i dokumentacją. Interpretacja „Nieba pod chodnikiem” pozostaje nieutworzona po odmowie API. Nie wykonywać pushu bez osobnej zgody.
+**Git:** commit materiałów `99c4b69998ef4909b19744ef5f6a876b9a98bfe0` został utworzony lokalnie na `main`. Obejmuje 11 snów, 10 interpretacji i sidecarów, rejestr, test regresji, CHANGELOG oraz ten handoff. Lokalny `main` wyprzedza `origin/main` o jeden commit. Pushu ani wdrożenia nie wykonano. `import-report.txt` i `import-apply-report.txt` pozostają nieśledzone i poza zakresem. Interpretacja „Nieba pod chodnikiem” pozostaje nieutworzona po odmowie API. Dalszy krok to decyzja, czy pozostawić tę interpretację brakującą, oraz ewentualna osobna zgoda na push.
 
 ## Sesja 2026-12-09 — Iteracja 02E: Deployment Verification & Registry Closeout
 
