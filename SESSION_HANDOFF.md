@@ -4,13 +4,15 @@
 
 **Cel:** przygotować pełny obieg dla nowego snu: Iskra tworzy go o 07:00, DOT o 08:15 zapisuje Markdown i UUID jednym commitem na `main`, a GitHub Actions uruchamia Writer CLI i zapisuje interpretację z metadanymi. Archiwalna gałąź pozostaje historią.
 
-**Zmiany lokalne:** `npm run dream:register -- PLIK.md --material-id UUID` przyjmuje zewnętrzny identyfikator przez istniejącą, wspólną funkcję rejestracji. Dodano testy obu form składni, odrzucania nieznanych opcji i konfliktów. Dodano `.github/workflows/writer-new-dream.yml`: trigger `main` dla zmian snów/rejestru, Writer tylko dla nowych plików Markdown w danym pushu, kontrola test/check/build, commit pomysłu/rejestru/sidecara przez `GITHUB_TOKEN` z `contents: write`. Writerowy commit nie tworzy pętli Actions. CHANGELOG i ROADMAP opisują niedokończone kroki konfiguracji i end-to-end.
+**Zmiany i publikacja:** `npm run dream:register -- PLIK.md --material-id UUID` przyjmuje zewnętrzny identyfikator przez istniejącą, wspólną funkcję rejestracji. Dodano testy obu form składni, odrzucania nieznanych opcji i konfliktów. Dodano `.github/workflows/writer-new-dream.yml`: trigger `main` dla zmian snów/rejestru, Writer tylko dla nowych plików Markdown w danym pushu, kontrola test/check/build, commit pomysłu/rejestru/sidecara przez `GITHUB_TOKEN` z `contents: write`. Writerowy commit nie tworzy pętli Actions. CHANGELOG i ROADMAP opisują niedokończone kroki konfiguracji i end-to-end. Commit `94e17d1` jest wypchnięty na `main`.
 
 **Ustawienia GitHub sprawdzone:** Actions włączone, dozwolone akcje, domyślny `GITHUB_TOKEN` tylko do odczytu. Strona reguł gałęzi nie wykazała istniejących reguł ochrony dla `main`. Repo publiczne, więc standardowy hosted runner jest darmowy.
 
 **Weryfikacja lokalna:** `npm test` PASS (56/56), `npm run check` PASS (43 sny, 36 pomysłów, 26 sidecarów), `npm run build` PASS (81 stron), parse YAML PASS, `git diff --check` PASS. Bez płatnych wywołań Writer API. Klucz `OPENAI_API_KEY` istnieje w lokalnym `.env`, ale nie został jeszcze przesłany do repozytorium jako Actions secret.
 
-**Otwarte przed porannym przebiegiem:** wypchnąć zmiany na `main`; dodać sekret `OPENAI_API_KEY` do Settings → Secrets and variables → Actions; potwierdzić, że commit Writera uruchamia Cloudflare Pages. Pierwszy prawdziwy commit DOT-a na `main` ma jeszcze zweryfikować jego uprawnienia, parę plik + UUID i trigger. Nieśledzone `import-report.txt` oraz `import-apply-report.txt` pozostają poza zakresem.
+**Pierwszy test Actions:** push workflow uruchomił run `52415819573`, zakończony sukcesem po 33 s. Walidacja wykonała się, a Writer został pominięty, bo commit nie zawierał nowego snu. Nie było wywołania OpenAI ani Writerowego commita. Combined status GitHub nie pokazał statusu Cloudflare dla SHA `94e17d1`, więc reakcja Pages na commit automatu pozostaje do sprawdzenia.
+
+**Otwarte przed porannym przebiegiem:** dodać sekret `OPENAI_API_KEY` do Settings → Secrets and variables → Actions; potwierdzić, że commit Writera uruchamia Cloudflare Pages. Pierwszy prawdziwy commit DOT-a na `main` ma jeszcze zweryfikować jego uprawnienia, parę plik + UUID i trigger. Nieśledzone `import-report.txt` oraz `import-apply-report.txt` pozostają poza zakresem.
 
 ## Sesja 2026-12-28 — Import z gałęzi archiwalnej DOT-a
 
