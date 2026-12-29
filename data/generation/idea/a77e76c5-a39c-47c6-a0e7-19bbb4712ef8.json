@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "a77e76c5-a39c-47c6-a0e7-19bbb4712ef8",
+  "materialType": "idea",
+  "slug": "magazyn-zapasowych-grawitacji-automatyzacja",
+  "runs": [
+    {
+      "runId": "002b13e7-b9ae-4e30-bf36-1a72523e6a54",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 1845,
+        "cachedInputTokens": 0,
+        "outputTokens": 1667,
+        "cacheWriteInputTokens": 1842,
+        "cacheWrite30mTokens": 1842,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 51,
+        "totalTokens": 3512
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.00106405,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-29T11:11:56.941Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 12945,
+      "status": "completed"
+    }
+  ]
+}

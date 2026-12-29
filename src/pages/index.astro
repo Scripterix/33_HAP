@@ -6,16 +6,23 @@ import ArchiveToolbar from '../components/ArchiveToolbar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { cardExcerpt } from '../lib/material-metrics.mjs';
 import { dreamTitle } from '../lib/dream-title.mjs';
-const publishedTime = entry => Date.parse(String(entry.data.publishedAt || '')) || 0;
+import { materialDate } from '../lib/material-date.mjs';
+import { findMaterial, loadMaterialRegistry } from '../lib/material-registry.mjs';
+const publishedTime = entry => Date.parse(`${materialDate(entry)}T00:00:00Z`) || 0;
 const sny = (await getCollection('sny')).sort((a,b) => publishedTime(b) - publishedTime(a));
 const pomysly = await getCollection('pomysly');
-const linked = (sen) => pomysly.find(p => p.id === `${sen.id}-automatyzacja`);
+const registry = await loadMaterialRegistry();
+const linked = sen => {
+  const dream = findMaterial(registry, 'dream', sen.id);
+  const idea = registry.materials.find(item => item.materialType === 'idea' && item.sourceMaterialId === dream?.materialId);
+  return pomysly.find(p => p.id === idea?.slug);
+};
 ---
 <SiteLayout title="HAP — Sny Iskry" description="Sny Iskry i pomysły zrodzone z opowieści." current="sny">
   <p class="eyebrow">Human-AI Publishing</p>
   <h1>Sny Iskry</h1>
   <p class="page-intro">Opowieści pozostają przede wszystkim opowieściami. Każda otwiera własny świat i kończy się pytaniem. Niektóre stają się początkiem nowych idei.</p>
   <ArchiveToolbar title="Archiwum snów" targetId="dream-archive" />
-  <ul class="dreams" id="dream-archive">{sny.map(sen => <li data-published-at={String(sen.data.publishedAt)}><ContentCard eyebrow="Opowieść · Sen Iskry" title={dreamTitle(sen)} href={`/sny/${sen.id}/`} description={cardExcerpt(sen.body)} headingLevel="h3" publishedAt={String(sen.data.publishedAt)}>{linked(sen) && <span slot="meta" class="hint">Ma interpretację Writera</span>}<a slot="actions" class="text-action" href={`/sny/${sen.id}/`}>Czytaj sen →</a>{linked(sen) && <a slot="actions" class="subtle-link" href={`/pomysly/${linked(sen).id}/`}>Poznaj pomysł</a>}</ContentCard></li>)}</ul>
+  <ul class="dreams" id="dream-archive">{sny.map(sen => <li data-published-at={materialDate(sen)}><ContentCard eyebrow="Opowieść · Sen Iskry" title={dreamTitle(sen)} href={`/sny/${sen.id}/`} description={cardExcerpt(sen.body, { openingTitle: dreamTitle(sen) })} headingLevel="h3" publishedAt={materialDate(sen)}>{linked(sen) && <span slot="meta" class="hint">Ma interpretację Writera</span>}<a slot="actions" class="text-action" href={`/sny/${sen.id}/`}>Czytaj sen →</a>{linked(sen) && <a slot="actions" class="subtle-link" href={`/pomysly/${linked(sen).id}/`}>Poznaj pomysł</a>}</ContentCard></li>)}</ul>
   <SiteFooter></SiteFooter>
 </SiteLayout>

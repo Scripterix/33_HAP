@@ -436,6 +436,54 @@
       "materialId": "744fbeb1-4f26-58d3-bcef-47dfeb157bce",
       "materialType": "dream",
       "slug": "ostatnia-kreska"
+    },
+    {
+      "materialId": "23b4d3a5-05d7-40cb-bc23-9e585b9ae5fd",
+      "materialType": "idea",
+      "slug": "miasto-o-stalym-ziarnie-automatyzacja",
+      "sourceMaterialId": "126d794a-8f35-4032-a4ce-63f2eed20dd5"
+    },
+    {
+      "materialId": "115d87ca-5ca7-4db1-8eea-6a0e0507ed06",
+      "materialType": "idea",
+      "slug": "basen-bez-wody-automatyzacja",
+      "sourceMaterialId": "631e327e-541d-5367-987e-b6f4d3b67dc9"
+    },
+    {
+      "materialId": "ab2a47b3-8c3d-44b5-a6f0-f03ef9b6c52c",
+      "materialType": "idea",
+      "slug": "piec-do-wypalania-kierunkow-automatyzacja",
+      "sourceMaterialId": "1a598b89-a182-5bab-8033-636eb654fa7d"
+    },
+    {
+      "materialId": "a77e76c5-a39c-47c6-a0e7-19bbb4712ef8",
+      "materialType": "idea",
+      "slug": "magazyn-zapasowych-grawitacji-automatyzacja",
+      "sourceMaterialId": "5b7000ed-21f0-582a-95c1-bbf634771034"
+    },
+    {
+      "materialId": "94b46e87-af16-41fa-926d-b116c779f0f5",
+      "materialType": "idea",
+      "slug": "zapach-miejsca-ktorego-jeszcze-nie-ma-automatyzacja",
+      "sourceMaterialId": "27a15ecb-b20c-5ca9-a572-2008b5eec1d9"
+    },
+    {
+      "materialId": "fdaf2f6a-2db3-470c-a280-fce6b4195c76",
+      "materialType": "idea",
+      "slug": "miasto-po-przecinku-automatyzacja",
+      "sourceMaterialId": "0fce45d8-1a1a-589f-a2a6-6aa99056e4a3"
+    },
+    {
+      "materialId": "63774cdc-494e-4557-940f-a5e81720035a",
+      "materialType": "idea",
+      "slug": "hotel-ktory-wyplynal-automatyzacja",
+      "sourceMaterialId": "18362d3d-d88f-56b0-9ae0-a90c0eb77221"
+    },
+    {
+      "materialId": "c3be0c63-b01d-4e70-aadd-f8cdc7039fd8",
+      "materialType": "idea",
+      "slug": "ostatnia-kreska-automatyzacja",
+      "sourceMaterialId": "744fbeb1-4f26-58d3-bcef-47dfeb157bce"
     }
   ]
 }

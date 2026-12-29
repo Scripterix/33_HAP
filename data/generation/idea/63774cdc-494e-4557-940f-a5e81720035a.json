@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "63774cdc-494e-4557-940f-a5e81720035a",
+  "materialType": "idea",
+  "slug": "hotel-ktory-wyplynal-automatyzacja",
+  "runs": [
+    {
+      "runId": "d9c759b4-2fdf-420b-8fba-9bd3bd47a87c",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 1852,
+        "cachedInputTokens": 0,
+        "outputTokens": 1491,
+        "cacheWriteInputTokens": 1849,
+        "cacheWrite30mTokens": 1849,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 102,
+        "totalTokens": 3343
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.000976925,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-29T11:13:30.202Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 11999,
+      "status": "completed"
+    }
+  ]
+}

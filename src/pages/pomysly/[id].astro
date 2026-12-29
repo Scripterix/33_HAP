@@ -7,9 +7,13 @@ import { findMaterial, findMaterialById, loadMaterialRegistry } from '../../lib/
 import { loadGenerationSidecar } from '../../lib/generation-metadata.mjs';
 import { findActiveEvaluation, validateEvaluations } from '../../lib/evaluation-validation.mjs';
 import { dreamTitle } from '../../lib/dream-title.mjs';
+import { materialDate } from '../../lib/material-date.mjs';
+import MaterialDate from '../../components/MaterialDate.astro';
+import { ideaSubtitle } from '../../lib/material-metrics.mjs';
 export async function getStaticPaths() {
  const pomysly = await getCollection('pomysly');
- return pomysly.filter(p=>p.id.endsWith('-automatyzacja')).map(p => ({ params: { id: p.id }, props: { pomysl: p } }));
+ const registry = await loadMaterialRegistry();
+ return pomysly.filter(p=>findMaterial(registry, 'idea', p.id)).map(p => ({ params: { id: p.id }, props: { pomysl: p } }));
 }
 const { pomysl } = Astro.props;
 const { Content } = await render(pomysl);
@@ -22,6 +26,8 @@ const sourceId = sourceMaterial.slug;
 const sny = await getCollection('sny');
 const sen = sny.find(s=>s.id===sourceId);
 const sourceTitle = dreamTitle(sen) || 'Tytuł snu do przeglądu';
+const subtitle = ideaSubtitle(pomysl.body, sourceTitle);
+const publishedAt = materialDate(pomysl, sen);
 const metadata = await loadGenerationSidecar(process.cwd(), 'idea', material.materialId);
 const evaluations = (await getCollection('ewaluacje')).filter(item => item.data?.evaluationId);
 const evaluationValidation = validateEvaluations(evaluations, registry);
@@ -37,8 +43,10 @@ const evaluation = findActiveEvaluation(evaluations, material.materialId);
   </div>
 </div>
 <h1>{sourceTitle}</h1>
+{subtitle && <p class="material-subtitle">{subtitle}</p>}
+<MaterialDate publishedAt={publishedAt} />
 {sen && <p class="source-link">Na podstawie opowieści: <a href={`/sny/${sourceId}/`}>przeczytaj oryginalny sen →</a></p>}
-<article class="story analysis"><Content /></article>
+<article class="story analysis" data-has-subtitle={subtitle ? 'true' : undefined}><Content /></article>
 {sen && <aside class="related"><p class="eyebrow">Źródło inspiracji</p><h2>Wróć do opowieści</h2><p>Interpretacja jest osobnym tekstem. Sen pozostaje niezmieniony.</p><a class="text-action" href={`/sny/${sourceId}/`}>Czytaj sen →</a></aside>}
 <SiteFooter><a href="/pomysly/">← Wszystkie pomysły</a></SiteFooter>
 </SiteLayout>

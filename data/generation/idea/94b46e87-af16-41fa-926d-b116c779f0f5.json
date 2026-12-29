@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "94b46e87-af16-41fa-926d-b116c779f0f5",
+  "materialType": "idea",
+  "slug": "zapach-miejsca-ktorego-jeszcze-nie-ma-automatyzacja",
+  "runs": [
+    {
+      "runId": "4a99346c-dad0-435f-8c08-a15cf76009d6",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 1804,
+        "cachedInputTokens": 0,
+        "outputTokens": 1643,
+        "cacheWriteInputTokens": 1801,
+        "cacheWrite30mTokens": 1801,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 114,
+        "totalTokens": 3447
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.001046925,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-29T11:12:20.603Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 13287,
+      "status": "completed"
+    }
+  ]
+}

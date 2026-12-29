@@ -8,6 +8,7 @@ import { findMaterial, findMaterialById, loadMaterialRegistry, saveMaterialRegis
 import { createGenerationRun, loadAllGenerationSidecars, loadGenerationSidecar, saveGenerationSidecar } from './lib/generation-metadata.mjs';
 import { registerDream as registerDreamMaterial, loadRegisteredDream } from './lib/dream-registration.mjs';
 import { importDreamArchive, DEFAULT_SOURCE_REF } from './lib/dream-importer.mjs';
+import { publishedAtFromMarkdown } from './lib/material-date.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dreams = path.join(root, 'sny-iskry');
@@ -126,7 +127,9 @@ export async function writer(filename, { projectRoot = root, generateFn = genera
   }
   const instructions = await readFile(path.join(projectRoot, 'config/writer.md'), 'utf8');
   const result = await generateFn(instructions, `Sen źródłowy: ${filename}\n\n${sourceDream.content}`);
-  const output = `<!-- SOURCE: sny-iskry/${filename} -->\n\n${result.text}\n`;
+  const publishedAt = publishedAtFromMarkdown(sourceDream.content);
+  const dateFrontmatter = publishedAt ? `---\npublishedAt: "${publishedAt}"\n---\n\n` : '';
+  const output = `${dateFrontmatter}<!-- SOURCE: sny-iskry/${filename} -->\n\n${result.text}\n`;
   const ideaDirectory = path.join(projectRoot, 'automatyzacje-md');
   const filepath = await saveNew(ideaDirectory, `${path.basename(filename, '.md')}-automatyzacja`, output);
   const metadata = await recordWithoutRiskingContent({

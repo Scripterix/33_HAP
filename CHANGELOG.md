@@ -4,6 +4,8 @@
 
 - CLI rejestracji snu przyjmuje zewnętrzny UUID przez `--material-id`, korzystając ze wspólnej walidacji HAP.
 - Dodano workflow dla nowych snów na `main`: uruchamia Writer CLI, sprawdza wyniki i zapisuje interpretację, rejestr oraz sidecar w jednym commicie.
+- Daty pomysłów dziedziczą datę źródłowego snu, a powiązania i trasy pomysłów korzystają z rejestru także dla wariantów slugów.
+- Karty pomijają powtórzony tytuł snu; tytuł interpretacji jest prezentowany jako podtytuł. Instrukcja Writera zabrania separatorów poziomych między akapitami.
 - Sekret `OPENAI_API_KEY` i pierwszy rzeczywisty przebieg end-to-end wymagają konfiguracji i weryfikacji na GitHubie.
 
 ## 2026-12-28 — Import snów DOT-a i interpretacje Writera

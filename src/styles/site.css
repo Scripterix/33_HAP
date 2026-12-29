@@ -94,6 +94,9 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 .analysis h2 { margin-top: 2.3rem; }
 .analysis p, .analysis li { font-size: 1.03rem; }
 .source-link { margin: 0 0 2rem; }
+.material-date { margin: .25rem 0 1rem; color: var(--muted); font: .9rem var(--font-sans); }
+.material-subtitle { max-width: 46rem; margin: -.25rem 0 1.25rem; color: var(--muted); font: 1.25rem/1.5 var(--font-sans); }
+.analysis[data-has-subtitle="true"] > h1:first-child { display: none; }
 .story { white-space: normal; }
 .story p { margin: 1.1rem 0; }
 .story h2 { margin: 3rem 0 1rem; padding-top: .8rem; border-top: 1px solid var(--border); font-size: 1.55rem; }

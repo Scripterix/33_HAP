@@ -1,0 +1,13 @@
+---
+import { formatMaterialDate, validPublishedAt } from '../lib/material-date.mjs';
+
+interface Props {
+  publishedAt?: string;
+}
+
+const { publishedAt = '' } = Astro.props;
+const validDate = validPublishedAt(publishedAt);
+const label = formatMaterialDate(validDate);
+---
+
+{label && <p class="material-date"><time datetime={validDate}>{label}</time></p>}

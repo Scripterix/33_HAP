@@ -6,15 +6,19 @@ import ArchiveToolbar from '../../components/ArchiveToolbar.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { cardExcerpt } from '../../lib/material-metrics.mjs';
 import { dreamTitle } from '../../lib/dream-title.mjs';
-const publishedTime = entry => Date.parse(String(entry.data.publishedAt || '')) || 0;
-const pomysly = (await getCollection('pomysly')).filter(p => p.id.endsWith('-automatyzacja')).sort((a,b) => publishedTime(b) - publishedTime(a));
+import { materialDate } from '../../lib/material-date.mjs';
+import { findMaterial, findMaterialById, loadMaterialRegistry } from '../../lib/material-registry.mjs';
+const registry = await loadMaterialRegistry();
+const pomysly = (await getCollection('pomysly')).filter(p => findMaterial(registry, 'idea', p.id));
 const sny = await getCollection('sny');
-const sourceId = p => p.id.replace(/-automatyzacja$/, '');
-const sourceTitle = p => dreamTitle(sny.find(s=>s.id===sourceId(p))) || 'Tytuł snu do przeglądu';
+const sourceId = p => findMaterialById(registry, findMaterial(registry, 'idea', p.id)?.sourceMaterialId)?.slug;
+const sourceDream = p => sny.find(s=>s.id===sourceId(p));
+const sourceTitle = p => dreamTitle(sourceDream(p)) || 'Tytuł snu do przeglądu';
+pomysly.sort((a,b) => Date.parse(`${materialDate(b, sourceDream(b))}T00:00:00Z`) - Date.parse(`${materialDate(a, sourceDream(a))}T00:00:00Z`));
 ---
 <SiteLayout title="Pomysły ze snów — HAP" description="Interpretacje Snów Iskry: technologie, społeczeństwo, gospodarka i eksperymenty." current="pomysly">
 <p class="eyebrow">Laboratorium idei</p><h1>Pomysły ze snów</h1><p class="page-intro">Pomysły wyrastają z pytań pozostawionych przez sny. Writer wydobywa z nich problemy i możliwe kierunki. To interpretacje do sprawdzenia, nie gotowe projekty.</p>
 <ArchiveToolbar title="Archiwum pomysłów" targetId="idea-archive" />
-<div class="idea-list" id="idea-archive">{pomysly.map(p=><ContentCard eyebrow="Interpretacja Writera" title={sourceTitle(p)} href={`/pomysly/${p.id}/`} description={cardExcerpt(p.body)} publishedAt={String(p.data.publishedAt)}><a slot="actions" class="text-action" href={`/pomysly/${p.id}/`}>Czytaj pomysł →</a>{sny.some(s=>s.id===sourceId(p)) && <a slot="actions" class="subtle-link" href={`/sny/${sourceId(p)}/`}>Oryginalny sen</a>}</ContentCard>)}</div>
+<div class="idea-list" id="idea-archive">{pomysly.map(p=><ContentCard eyebrow="Interpretacja Writera" title={sourceTitle(p)} href={`/pomysly/${p.id}/`} description={cardExcerpt(p.body)} publishedAt={materialDate(p, sourceDream(p))}><a slot="actions" class="text-action" href={`/pomysly/${p.id}/`}>Czytaj pomysł →</a>{sourceDream(p) && <a slot="actions" class="subtle-link" href={`/sny/${sourceId(p)}/`}>Oryginalny sen</a>}</ContentCard>)}</div>
 <SiteFooter />
 </SiteLayout>

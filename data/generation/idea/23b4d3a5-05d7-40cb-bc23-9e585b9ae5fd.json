@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "23b4d3a5-05d7-40cb-bc23-9e585b9ae5fd",
+  "materialType": "idea",
+  "slug": "miasto-o-stalym-ziarnie-automatyzacja",
+  "runs": [
+    {
+      "runId": "55f863f0-1a5c-428d-8432-5c83a1a67b76",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 2849,
+        "cachedInputTokens": 0,
+        "outputTokens": 1449,
+        "cacheWriteInputTokens": 2846,
+        "cacheWrite30mTokens": 2846,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 48,
+        "totalTokens": 4298
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.00108055,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2026-12-29T11:10:45.554Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 13183,
+      "status": "completed"
+    }
+  ]
+}

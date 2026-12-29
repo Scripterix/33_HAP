@@ -6,6 +6,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { findMaterial, loadMaterialRegistry } from '../../lib/material-registry.mjs';
 import { loadGenerationSidecar } from '../../lib/generation-metadata.mjs';
 import { dreamTitle } from '../../lib/dream-title.mjs';
+import { materialDate } from '../../lib/material-date.mjs';
+import MaterialDate from '../../components/MaterialDate.astro';
 export async function getStaticPaths() {
  const sny = await getCollection('sny');
  return sny.map(sen => ({ params: { id: sen.id }, props: { sen } }));
@@ -14,10 +16,11 @@ const { sen } = Astro.props;
 const title = dreamTitle(sen) || 'Tytuł snu do przeglądu';
 const { Content } = await render(sen);
 const pomysly = await getCollection('pomysly');
-const pomysl = pomysly.find(p => p.id === `${sen.id}-automatyzacja`);
 const registry = await loadMaterialRegistry();
 const material = findMaterial(registry, 'dream', sen.id);
 if (!material) throw new Error(`Brak materialId dla snu ${sen.id}.`);
+const linkedIdea = registry.materials.find(item => item.materialType === 'idea' && item.sourceMaterialId === material.materialId);
+const pomysl = pomysly.find(p => p.id === linkedIdea?.slug);
 const metadata = await loadGenerationSidecar(process.cwd(), 'dream', material.materialId);
 ---
 <SiteLayout title={`${title} — Sen Iskry | HAP`} current="sny">
@@ -25,6 +28,7 @@ const metadata = await loadGenerationSidecar(process.cwd(), 'dream', material.ma
   <p class="eyebrow">Sen Iskry · oryginalna opowieść</p>
   <div class="material-tools"><MaterialInfo materialType="dream" body={sen.body} metadata={metadata} /></div>
 </div>
+<MaterialDate publishedAt={materialDate(sen)} />
 <article class="story"><Content /></article>
 {pomysl && <aside class="related"><p class="eyebrow">Z tego snu powstał pomysł</p><h2>Inna perspektywa tej historii</h2><p>Writer analizuje ideę, możliwości i konsekwencje wynikające z opowieści.</p><a class="text-action" href={`/pomysly/${pomysl.id}/`}>Przejdź do interpretacji →</a></aside>}
 <SiteFooter><a href="/">← Wszystkie sny</a></SiteFooter>
