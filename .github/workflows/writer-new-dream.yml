@@ -1,0 +1,97 @@
+name: New dream to Writer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'sny-iskry/**'
+      - 'data/materials.json'
+      - '.github/workflows/writer-new-dream.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hap-writer-main
+  cancel-in-progress: false
+
+jobs:
+  writer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate the source commit
+        run: |
+          npm test
+          npm run check
+
+      - name: Find new dream files in this push
+        id: dreams
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$PUSH_BEFORE" == "0000000000000000000000000000000000000000" ]]; then
+            files="$(git diff-tree --no-commit-id --name-only -r --diff-filter=A "$GITHUB_SHA" -- 'sny-iskry/*.md')"
+          else
+            files="$(git diff --name-only --diff-filter=A "$PUSH_BEFORE" "$GITHUB_SHA" -- 'sny-iskry/*.md')"
+          fi
+          {
+            echo 'files<<HAP_DREAM_FILES'
+            echo "$files"
+            echo 'HAP_DREAM_FILES'
+          } >> "$GITHUB_OUTPUT"
+          if [[ -n "$files" ]]; then
+            echo 'has-dreams=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'has-dreams=false' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate Writer interpretations
+        if: steps.dreams.outputs.has-dreams == 'true'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DREAM_FILES: ${{ steps.dreams.outputs.files }}
+        run: |
+          if [[ -z "$OPENAI_API_KEY" ]]; then
+            echo 'Repository secret OPENAI_API_KEY is missing.' >&2
+            exit 1
+          fi
+          while IFS= read -r file; do
+            [[ -n "$file" ]] || continue
+            echo "Running Writer for ${file##*/}"
+            npm run writer -- "${file##*/}"
+          done <<< "$DREAM_FILES"
+
+      - name: Validate generated interpretations
+        if: steps.dreams.outputs.has-dreams == 'true'
+        run: |
+          npm test
+          npm run check
+          npm run build
+
+      - name: Commit and publish Writer output
+        if: steps.dreams.outputs.has-dreams == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add automatyzacje-md/ data/materials.json data/generation/
+          if git diff --cached --quiet; then
+            echo 'No Writer output to commit.'
+            exit 0
+          fi
+          git commit -m 'Add Writer interpretation for new dream'
+          git push origin HEAD:main

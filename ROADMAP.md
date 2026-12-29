@@ -43,9 +43,12 @@
   - [ ] DOT powinien dodać brakujący wpis dla `miasto-o-stalym-ziarnie.md`; nie dopisywać go jednostronnie do archiwum HAP.
   - [x] Przed apply odświeżono dry-run; import wykonano w zakresie `--new-only`.
   - [ ] Dodać integrację CI i bezpieczny PR dopiero w osobnej iteracji; nie scalać gałęzi archiwalnej.
-- [ ] 0.7 — HAP Orchestrator Agent (rozważyć GitHub Actions).
-  - [ ] Import, rejestracja, Writer, metryki/koszty, walidacja, testy, build i Pull Request; publikacja po ludzkiej akceptacji.
-  - [ ] Ograniczyć uprawnienia, współbieżność i sekrety; zapobiec ponownemu generowaniu tej samej interpretacji.
+- [ ] 0.7 — Writer workflow po rejestracji snu na `main`.
+  - [x] Udostępnić zewnętrzny UUID przez `npm run dream:register -- PLIK.md --material-id UUID`.
+  - [x] Dodać workflow reagujący na nowy plik snu i rejestr, uruchamiający Writer CLI oraz zapisujący wynik, rejestr i sidecar w jednym commicie.
+  - [x] Ograniczyć token workflow do `contents: write`, uruchamiać workflow sekwencyjnie i pomijać puste commity.
+  - [ ] Dodać sekret `OPENAI_API_KEY` do repozytorium i potwierdzić, że commit Writera uruchamia Cloudflare Pages.
+  - [ ] Przejść rzeczywisty cykl Iskra o 07:00 → DOT o 08:15 i sprawdzić UUID, interpretację, metryki, build i publikację.
 - [ ] 0.8 — Autonomous Supervisor.
   - [ ] Monitorować procesy, klasyfikować błędy, ponawiać kontrolowanie, analizować anomalie i eskalować decyzje.
   - [ ] Agent nie może zmieniać własnych uprawnień, limitów kosztów ani zabezpieczeń.

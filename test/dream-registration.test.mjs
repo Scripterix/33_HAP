@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import { registerDream } from '../src/lib/dream-registration.mjs';
-import { writer } from '../src/cli.mjs';
+import { parseDreamRegisterArgs, writer } from '../src/cli.mjs';
 
 const validDream = '# Sen przygotowany wcześniej\n\n' + 'Treść snu Iskry. '.repeat(12);
 const externalId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -53,6 +53,23 @@ test('rejestruje zewnętrzny materialId, gdy jest podany', async t => {
 
   assert.equal(result.material.materialId, externalId);
   assert.equal(result.created, true);
+});
+
+test('CLI przyjmuje zewnętrzny UUID w obu czytelnych formach', () => {
+  assert.deepEqual(parseDreamRegisterArgs(['sen.md', '--material-id', externalId]), {
+    filename: 'sen.md', materialId: externalId
+  });
+  assert.deepEqual(parseDreamRegisterArgs(['sen.md', `--material-id=${externalId}`]), {
+    filename: 'sen.md', materialId: externalId
+  });
+});
+
+test('CLI zachowuje rejestrację bez zewnętrznego UUID i odrzuca błędne opcje', () => {
+  assert.deepEqual(parseDreamRegisterArgs(['sen.md']), { filename: 'sen.md', materialId: undefined });
+  assert.throws(() => parseDreamRegisterArgs(['sen.md', '--unknown']), /Nieznana opcja/);
+  assert.throws(() => parseDreamRegisterArgs(['sen.md', '--material-id']), /wymaga jednego UUID/);
+  assert.throws(() => parseDreamRegisterArgs(['sen.md', '--material-id=a', '--material-id=b']), /może wystąpić tylko raz/);
+  assert.throws(() => parseDreamRegisterArgs(['../sen.md']), /Podaj nazwę pliku/);
 });
 
 test('odrzuca zajęty zewnętrzny UUID i nie tworzy wpisu ani pliku', async t => {

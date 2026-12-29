@@ -158,10 +158,36 @@ async function dream() {
   console.log(`Zużycie tokenów (API): ${JSON.stringify(result.usage || {})}`);
 }
 
-async function registerDream(filename) {
-  const { material, created } = await registerDreamMaterial(root, filename);
+async function registerDream(filename, { materialId } = {}) {
+  const { material, created } = await registerDreamMaterial(root, filename, { materialId });
   console.log(`${created ? 'Zarejestrowano nowy sen' : 'Sen był już zarejestrowany'}: ${material.slug}`);
   console.log(`Material ID: ${material.materialId}`);
+}
+
+export function parseDreamRegisterArgs(args) {
+  const [filename, ...options] = args;
+  if (!filename || !safeName(filename)) {
+    throw new Error('Podaj nazwę pliku .md, np. npm run dream:register -- nowy-sen.md [--material-id UUID]');
+  }
+
+  let materialId;
+  for (let index = 0; index < options.length; index++) {
+    const option = options[index];
+    if (option === '--material-id') {
+      if (materialId !== undefined || !options[index + 1] || options[index + 1].startsWith('--')) {
+        throw new Error('Opcja --material-id wymaga jednego UUID i może wystąpić tylko raz.');
+      }
+      materialId = options[++index];
+    } else if (option.startsWith('--material-id=')) {
+      if (materialId !== undefined || option.length === '--material-id='.length) {
+        throw new Error('Opcja --material-id wymaga jednego UUID i może wystąpić tylko raz.');
+      }
+      materialId = option.slice('--material-id='.length);
+    } else {
+      throw new Error(`Nieznana opcja rejestracji snu: ${option}`);
+    }
+  }
+  return { filename, materialId };
 }
 
 async function importDreams(args) {
@@ -195,8 +221,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     else if (command === 'check') await check();
     else if (command === 'writer') await writer(arg);
     else if (command === 'dream' || command === 'dream:generate') await dream();
-    else if (command === 'dream:register') await registerDream(arg);
+    else if (command === 'dream:register') {
+      const { filename, materialId } = parseDreamRegisterArgs(args);
+      await registerDream(filename, { materialId });
+    }
     else if (command === 'dream:import') await importDreams(args);
-    else throw new Error('Komendy: npm run list | check | dream:register -- PLIK.md | dream:import [--dry-run|--apply] [--new-only] [--source-ref=REF] | dream[:generate] | writer -- PLIK.md');
+    else throw new Error('Komendy: npm run list | check | dream:register -- PLIK.md [--material-id UUID] | dream:import [--dry-run|--apply] [--new-only] [--source-ref=REF] | dream[:generate] | writer -- PLIK.md');
   } catch (e) { console.error('Błąd:', e.message); process.exitCode = 1; }
 }
