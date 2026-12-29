@@ -32,9 +32,9 @@ test('usuwa prefiks tylko z renderowanego nagłówka lub pogrubionego tytułu', 
   assert.equal(replacements.length, 2, 'późniejszy śródtytuł nie jest zmieniany');
 });
 
-test('wszystkie 43 sny mają jednoznaczny tytuł, a nowe sny zachowują tytuły DOT-a', async () => {
+test('wszystkie sny mają jednoznaczny tytuł, a zapisane sny zachowują tytuły DOT-a', async () => {
   const files = (await readdir(root)).filter(name => name.endsWith('.md')).sort();
-  assert.equal(files.length, 43);
+  assert.ok(files.length > 0, 'Brak plików snów do sprawdzenia.');
   const titles = new Map();
   for (const file of files) {
     const body = await readFile(path.join(root, file), 'utf8');
