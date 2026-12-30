@@ -489,6 +489,12 @@
       "materialId": "90922f74-18df-5165-a3c8-ba6b09150e02",
       "materialType": "dream",
       "slug": "nocny-tor"
+    },
+    {
+      "materialId": "acb82b2b-bdac-4969-976b-2cb2cd7ed36b",
+      "materialType": "idea",
+      "slug": "nocny-tor-automatyzacja",
+      "sourceMaterialId": "90922f74-18df-5165-a3c8-ba6b09150e02"
     }
   ]
 }
