@@ -500,6 +500,12 @@
       "materialId": "4506463f-f690-5c14-ac99-d71dbdcbbe9c",
       "materialType": "dream",
       "slug": "wylinka"
+    },
+    {
+      "materialId": "0617233d-441b-4e17-aa02-7b2b9ac06ee7",
+      "materialType": "idea",
+      "slug": "wylinka-automatyzacja",
+      "sourceMaterialId": "4506463f-f690-5c14-ac99-d71dbdcbbe9c"
     }
   ]
 }
