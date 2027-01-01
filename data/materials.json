@@ -511,6 +511,12 @@
       "materialId": "6ad0515d-2ca5-5b90-a82b-679429cc7514",
       "materialType": "dream",
       "slug": "miejsce-po-drugiej-stronie-swiatla"
+    },
+    {
+      "materialId": "afd0b41d-87c3-440a-bf7b-0113c7b99bf3",
+      "materialType": "idea",
+      "slug": "miejsce-po-drugiej-stronie-swiatla-automatyzacja",
+      "sourceMaterialId": "6ad0515d-2ca5-5b90-a82b-679429cc7514"
     }
   ]
 }
