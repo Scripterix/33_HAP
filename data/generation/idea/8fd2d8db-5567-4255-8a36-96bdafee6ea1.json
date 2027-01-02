@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "materialId": "8fd2d8db-5567-4255-8a36-96bdafee6ea1",
+  "materialType": "idea",
+  "slug": "pilka-w-grze-automatyzacja",
+  "runs": [
+    {
+      "runId": "7cfea24e-9ec5-4409-b63c-e8ac584fa8dd",
+      "purpose": "idea_interpretation",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "usage": {
+        "inputTokens": 2363,
+        "cachedInputTokens": 0,
+        "outputTokens": 1447,
+        "cacheWriteInputTokens": 2360,
+        "cacheWrite30mTokens": 2360,
+        "cacheWrite12hTokens": 0,
+        "reasoningTokens": 65,
+        "totalTokens": 3810
+      },
+      "rateSnapshot": {
+        "inputUsdPerMillion": 0.1,
+        "cachedInputUsdPerMillion": 0.01,
+        "cacheWriteInputUsdPerMillion": 0.125,
+        "cacheWriteInputUsdPerMillion12h": 0.25,
+        "outputUsdPerMillion": 0.5,
+        "longContextThresholdInputTokens": 272000,
+        "longContextRates": {
+          "inputUsdPerMillion": 0.2,
+          "cachedInputUsdPerMillion": 0.02,
+          "cacheWriteInputUsdPerMillion": 0.25,
+          "cacheWriteInputUsdPerMillion12h": 0.5,
+          "outputUsdPerMillion": 0.75
+        },
+        "pricingVersion": "2026-12-09",
+        "effectiveAt": "2026-12-09",
+        "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      },
+      "cost": {
+        "usd": 0.0010188,
+        "pln": null,
+        "usdPlnRate": null
+      },
+      "costReason": null,
+      "calculatedAt": "2027-01-02T07:55:10.667Z",
+      "processVersion": "writer-v1",
+      "requestedModel": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "durationMs": 15820,
+      "status": "completed"
+    }
+  ]
+}

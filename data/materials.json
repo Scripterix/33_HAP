@@ -522,6 +522,12 @@
       "materialId": "cda7a9c8-fda3-5b17-80eb-ab2da26501c6",
       "materialType": "dream",
       "slug": "pilka-w-grze"
+    },
+    {
+      "materialId": "8fd2d8db-5567-4255-8a36-96bdafee6ea1",
+      "materialType": "idea",
+      "slug": "pilka-w-grze-automatyzacja",
+      "sourceMaterialId": "cda7a9c8-fda3-5b17-80eb-ab2da26501c6"
     }
   ]
 }
